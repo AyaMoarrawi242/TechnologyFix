@@ -1,0 +1,13 @@
+{
+    "package": "melbedran/role-permession",
+    "name": "Melbedran-Role-permession",
+    "installed_at": "2026-11-25T15:18:45+00:00",
+    "published": {
+        "config": "C:\\Projects\\TechFix\\config\\role-permession.php",
+        "routes": "C:\\Projects\\TechFix\\routes/role-permession.php",
+        "controllers": "C:\\Projects\\TechFix\\app\\Http/Controllers/RolePermession",
+        "js": "C:\\Projects\\TechFix\\resources\\js/vendor/melbedran-role-permession",
+        "views": "C:\\Projects\\TechFix\\resources\\views/vendor/role-permession",
+        "migrations_tag": "role-permession-migrations"
+    }
+}
