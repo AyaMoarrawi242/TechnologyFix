@@ -7,9 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Auth;
+use Melbedran\Multira\Traits\Translatable;
 
 class RepairOrder extends Model
 {
+
+    use Translatable;
     protected $fillable = [
         'operation_number',
         'device_id',
@@ -69,5 +72,21 @@ class RepairOrder extends Model
             'device_id', //repair_orders.device_id
             'customer_id' //devices.customer_id
         );
+    }
+    protected function casts(): array
+    {
+        return [
+            'expected_ready_at' => 'datetime',
+            'received_at'       => 'datetime',
+            'delivered_at'      => 'datetime',
+        ];
+    }
+    public function getTranslatableAttributes(): array
+    {
+        return [
+            'problem_description',
+            'diagnosis_notes',
+            'work_notes',
+        ];
     }
 }

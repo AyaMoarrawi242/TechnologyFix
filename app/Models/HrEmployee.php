@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Melbedran\Multira\Traits\Translatable;
 
 class HrEmployee extends Model
 {
+    use Translatable;
     protected $fillable = [
         'user_id',
         'department_id',
@@ -53,5 +55,25 @@ class HrEmployee extends Model
     public function payrolls(): HasMany
     {
         return $this->hasMany(HrPayroll::class, 'employee_id');
+    }
+    //casts => سلوك الموديل طول عمره 
+    //validation => مايدخل شيء غلط الى قاعدة البيانات من الفورم
+    protected function casts(): array
+    {
+        return [
+            'is_manager' => 'boolean',
+            'hire_date'  => 'date',
+            'salary'     => 'decimal:2',
+        ];
+    }
+    public function getTranslatableAttributes(): array
+    {
+        return [
+            'name',
+            'email',
+            'address',
+            'job_title',
+            'notes',
+        ];
     }
 }

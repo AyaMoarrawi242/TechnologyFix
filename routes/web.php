@@ -1,20 +1,15 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Front\HomeController;
 use Illuminate\Support\Facades\Route;
+use Melbedran\Multira\Facades\Multira;
+use App\Http\Controllers\Front\TrackingController;
 
-Route::get('/', function () {
-    return view('welcome');
+Multira::routes(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
+    Route::post('/tracking', [TrackingController::class, 'search'])->name('tracking.search');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
+require __DIR__ . '/admin.php';
+require __DIR__ . '/user.php';

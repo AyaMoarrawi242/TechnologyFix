@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Melbedran\Multira\Traits\Translatable;
 class HrPayroll extends Model
 {
+    use Translatable;
     protected $fillable = [
         'employee_id',
         'year',
@@ -47,6 +48,12 @@ class HrPayroll extends Model
             'bonuses_total' => $bonuses,
             'deducations_total' => $deducations,
             'net_salary' => $base + $bonuses - $deducations,
+        ];
+    }
+    public function getTranslatableAttributes(): array
+    {
+        return [
+            'notes',
         ];
     }
 }

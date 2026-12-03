@@ -14,7 +14,7 @@ class RepairPartUsage extends Model
         'unit_price',
     ];
 
-        protected static function booted(): void
+    protected static function booted(): void
     {
         static::created(function (RepairPartUsage $usage) {
             $part = $usage->sparePart;
@@ -31,5 +31,11 @@ class RepairPartUsage extends Model
     public function sparePart(): BelongsTo
     {
         return $this->belongsTo(SparePart::class, 'spare_part_id');
+    }
+    protected function casts(): array
+    {
+        return [
+            'unit_price' => 'decimal:2',
+        ];
     }
 }

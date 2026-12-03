@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
+use Illuminate\Database\Eloquent\Model;
+use Melbedran\Multira\Traits\Translatable;
 
 class Admin extends Authenticatable
 {
+    use Translatable;
     //إعطاء الموديل قدرات تسجيل الدخول
     use Notifiable;
     //يقدر يستقبل إشعارات (إيميل , تنبيه )
@@ -30,4 +32,11 @@ class Admin extends Authenticatable
             'super_admin' => 'boolean',
         ];
     }
+    public function getTranslatableAttributes(): array
+    {
+        return [
+            'name',
+        ];
+    }
 }
+// CRUD => Create , Read , Update , Delete ,

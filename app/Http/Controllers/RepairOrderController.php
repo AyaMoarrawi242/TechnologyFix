@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\RepairOrder;
+use App\Models\Device;
+use App\Models\HrEmployee;
+
+class RepairOrderController extends Controller
+{
+    public function index()
+    {
+        $repairOrders = RepairOrder::with(['device.customer', 'employee'])->latest()->paginate(10);
+        return view('pages.repair-orders.index', compact('repairOrders'));
+    }
+
+    public function create()
+    {
+        $repairOrder = new RepairOrder();
+        $devices = Device::with('customer')->latest()->get();
+        $employees = HrEmployee::orderBy('name')->get();
+        return view('pages.repair-orders.create', compact('repairOrder', 'devices', 'employees'));
+    }
+    public function store(Request $request)
+    {
+        RepairOrder::create($this->validated($request));
+        return redirect()->route(
+            auth('admin')->check() ? 'admin.repair-orders.index' : 'user.repair-orders.index'
+        )->with('success', __('website.repair-orders.created'));
+    }
+
+    public function show(RepairOrder $repairOrder)
+    {
+        $repairOrder->load(['device.customer', 'employee', 'repairStatusLogs', 'repairPartUsages.sparePart', 'invoice']);
+        return view('pages.repair-orders.show', compact('repairOrder'));
+    }
+    public function edit(RepairOrder $repairOrder)
+    {
+        $devices = Device::with('customer')->latest()->get();
+        $employees = HrEmployee::orderBy('name')->get();
+        return view('pages.repair-orders.edit', compact('repairOrder', 'devices', 'employees'));
+    }
+    public function update(Request $request, RepairOrder $repairOrder)
+    {
+        $repairOrder->update($this->validated($request));
+        return redirect()->route(
+            auth('admin')->check() ? 'admin.repair-orders.index' : 'user.repair-orders.index'
+        )->with('success', __('website.repair-orders.updated'));
+    }
+    public function destroy(RepairOrder $repairOrder)
+    {
+        $repairOrder->delete();
+        return redirect()->route(
+            auth('admin')->check() ? 'admin.repair-orders.index' : 'user.repair-orders.index'
+        )->with('success', __('website.repair-orders.deleted'));
+    }
+    protected function validated(Request $request): array
+    {
+        return $request->validate([
+            'device_id'            => 'required|exists:devices,id',
+            'employee_id'          => 'nullable|exists:hr_employees,id',
+            'problem_description'  => 'nullable|string',
+            'diagnosis_notes'      => 'nullable|string',
+            'work_notes'           => 'nullable|string',
+            'status'               => 'required|in:received,diagnosing,waiting_parts,repairing,ready,delivered,cancelled',
+            'expected_ready_at'    => 'nullable|date',
+            'received_at'          => 'nullable|date',
+            'delivered_at'         => 'nullable|date',
+        ]);
+    }
+}
