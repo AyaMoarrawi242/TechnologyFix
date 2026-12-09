@@ -8,7 +8,7 @@
             <li class="tf-nav__item {{ $hasChildren ? 'has-children' : '' }}"
                 @if ($hasChildren) x-data="{ open: {{ $isActive ? 'true' : 'false' }} }" @endif>
                 @if ($hasChildren)
-                    <button type = "button" class="tf-nav__link__toggle {{ $isActive ? 'active' : '' }}"
+                    <button type = "button" class="tf-nav__link tf-nav__toggle {{ $isActive ? 'is-active' : '' }}"
                         @click="open = !open" :aria-expanded="open.toString()">
                         @if (!empty($item['icon']))
                             <i class="{{ $item['icon'] }}"></i>

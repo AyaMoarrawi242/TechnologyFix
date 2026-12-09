@@ -16,8 +16,8 @@ class CustomerController extends Controller
     {
         return $request->validate([
             'name'  => 'required|string|max:255',
-            'email' => 'nullable|email| max:255',
-            'phone' => 'nullable|string| max:50',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|string|max:50',
             'notes' => 'nullable|string',
         ]);
     }

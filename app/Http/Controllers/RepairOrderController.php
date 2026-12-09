@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\RepairOrder;
 use App\Models\Device;
 use App\Models\HrEmployee;
@@ -43,7 +44,18 @@ class RepairOrderController extends Controller
     }
     public function update(Request $request, RepairOrder $repairOrder)
     {
-        $repairOrder->update($this->validated($request));
+        $data = $this->validated($request);
+
+        if ($repairOrder->status !== $data['status']) {
+            $repairOrder->repairStatusLogs()->create([
+                'status' => $data['status'],
+                'note' => __('website.repair-orders.status_updated'),
+                'changed_by_user_id' => Auth::id(),
+            ]);
+            unset($data['status']);
+        }
+
+        $repairOrder->update($data);
         return redirect()->route(
             auth('admin')->check() ? 'admin.repair-orders.index' : 'user.repair-orders.index'
         )->with('success', __('website.repair-orders.updated'));

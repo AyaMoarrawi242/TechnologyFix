@@ -12,10 +12,13 @@ class SparePart extends Model
     protected $fillable = [
         'name',
         'sku', // كود او رمز القطعة
+        //Stock Keeping Unit  وحدة قطع المخزون 
         'quantity',
         'unit_cost', // تكلفة الشراء
         'selling_price', // البيع 
         'status',
+        'min_quantity',
+        'max_quantity',
     ];
 
     public function repairPartUsages(): HasMany

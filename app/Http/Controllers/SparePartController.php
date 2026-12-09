@@ -9,8 +9,17 @@ class SparePartController extends Controller
 {
     public function index()
     {
+
         $spareParts = SparePart::latest()->paginate(10);
-        return view('pages.spare-parts.index', compact('spareParts'));
+        return view('pages.spare-parts.index', [
+            'spareParts' => $spareParts,
+            'totalSkus' => SparePart::count(),
+            'totalQty' => SparePart::sum('quantity'),
+            'stockValue'    => (float) SparePart::query()
+                ->selectRaw('COALESCE(SUM(quantity * unit_cost), 0) as v')
+                ->value('v'),
+            'lowStockCount' => SparePart::whereColumn('quantity', '<=', 'min_quantity')->count(),
+        ]);
     }
     public function create()
     {
@@ -52,9 +61,12 @@ class SparePartController extends Controller
             'name'          => 'required|string|max:255',
             'sku'           => 'nullable|string|max:255|unique:spare_parts,sku,' . ($request->route('spare_part')?->id ?? 'NULL'),
             'quantity'      => 'required|integer|min:0',
+            'min_quantity'  => 'required|integer|min:0',
+            'max_quantity'  => 'required|integer|min:1|gte:min_quantity',
             'unit_cost'     => 'required|numeric|min:0',
             'selling_price' => 'required|numeric|min:0',
             'status'        => 'required|in:active,inactive',
+
         ]);
     }
 }
