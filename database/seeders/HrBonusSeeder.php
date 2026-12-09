@@ -66,14 +66,14 @@ class HrBonusSeeder extends Seeder
                 continue;
             }
 
-            HrBonus::firstOrCreate(
+            HrBonus::whereDate('date', $data['date'])->firstOrCreate(
                 [
                     'employee_id' => $employee->id,
                     'title'       => $data['title'],
-                    'date'        => $data['date'],
                     'type'        => $data['type'],
                 ],
                 [
+                    'date'   => $data['date'],
                     'amount' => $data['amount'],
                     'notes'  => 'بيانات تجريبية',
                 ]

@@ -74,14 +74,16 @@ class HrLeaveRequestSeeder extends Seeder
                 continue;
             }
 
-            HrLeaveRequest::firstOrCreate(
+            HrLeaveRequest::whereDate('start_date', $data['start_date'])
+                ->whereDate('end_date', $data['end_date'])
+                ->firstOrCreate(
                 [
                     'employee_id' => $employee->id,
-                    'start_date'  => $data['start_date'],
-                    'end_date'    => $data['end_date'],
                     'type'        => $data['type'],
                 ],
                 [
+                    'start_date'   => $data['start_date'],
+                    'end_date'     => $data['end_date'],
                     'status'       => $data['status'],
                     'days'         => HrLeaveRequest::calculateDays($data['start_date'], $data['end_date']),
                     'reason'       => $data['reason'],
