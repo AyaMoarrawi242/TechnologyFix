@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Front\HomeController;
+use App\Http\Controllers\LocaleSwitchController;
 use Illuminate\Support\Facades\Route;
 use Melbedran\Multira\Facades\Multira;
 use App\Http\Controllers\Front\TrackingController;
+
+Route::get('/locale/{locale}', LocaleSwitchController::class)->name('locale.switch');
 
 Multira::routes(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');

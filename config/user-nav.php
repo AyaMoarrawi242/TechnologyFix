@@ -11,7 +11,6 @@ return [
     [
         'title'  => 'website.nav.workshop',
         'icon'   => 'fa-solid fa-screwdriver-wrench',
-        'route'  => 'user.repair-orders.index',
         'active' => ['user.customers.*', 'user.devices.*', 'user.repair-orders.*'],
         'ability' => ['customers.view', 'devices.view', 'repair-orders.view'],
         'children' => [

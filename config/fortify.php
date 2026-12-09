@@ -86,7 +86,7 @@ return [
     |
     */
 
-    'prefix' => '',
+    'prefix' => 'admin',
 
     'domain' => null,
 
@@ -162,7 +162,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Registration closed: staff accounts are created by admin/HR
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

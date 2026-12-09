@@ -16,6 +16,7 @@ use App\Http\Controllers\Hr\HrLeaveRequestController;
 use App\Http\Controllers\Hr\HrBonusController;
 use App\Http\Controllers\Hr\HrDeducationController;
 use App\Http\Controllers\Hr\HrPayrollController;
+use Illuminate\Support\Facades\Auth;
 
 Route::middleware(['auth:admin'])
     ->prefix('admin')
@@ -42,4 +43,11 @@ Route::middleware(['auth:admin'])
         //
         Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+
+        Route::post('/logout', function () {
+            Auth::guard('admin')->logout();
+            request()->session()->invalidate();
+            request()->session()->regenerateToken();
+            return redirect('/login');
+        })->name('logout');
     });

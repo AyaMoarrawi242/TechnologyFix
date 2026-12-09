@@ -23,6 +23,7 @@ class UserNav extends Component
                 if (!empty($item['children'])) {
                     return count($item['children']) > 0;
                 }
+                return true;
             })
             ->values()
             ->all();

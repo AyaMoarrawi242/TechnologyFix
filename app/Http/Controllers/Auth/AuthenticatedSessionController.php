@@ -12,15 +12,15 @@ use Illuminate\View\View;
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
+     * Display the staff login view.
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['authMode' => 'staff']);
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Handle an incoming staff authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
     {
@@ -28,11 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->route('user.dashboard');
     }
 
     /**
-     * Destroy an authenticated session.
+     * Destroy an authenticated staff session.
      */
     public function destroy(Request $request): RedirectResponse
     {

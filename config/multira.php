@@ -91,7 +91,16 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlsIgnored' => [],
+    'urlsIgnored' => [
+        '/admin',
+        '/admin/*',
+        '/user',
+        '/user/*',
+        '/user/login',
+        '/forgot-password',
+        '/reset-password',
+        '/reset-password/*',
+    ],
 
     'httpMethodsIgnored' => ['POST', 'PUT', 'PATCH', 'DELETE'],
 
