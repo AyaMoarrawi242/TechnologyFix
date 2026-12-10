@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'supported' => ['en'],
+    'supported' => ['ar', 'en'],
 
     /*
     |--------------------------------------------------------------------------
@@ -38,7 +38,7 @@ return [
     |
     */
 
-    'localesOrder' => [],
+    'localesOrder' => ['ar', 'en'],
 
     /*
     |--------------------------------------------------------------------------
@@ -91,7 +91,16 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'urlsIgnored' => [],
+    'urlsIgnored' => [
+        '/admin',
+        '/admin/*',
+        '/user',
+        '/user/*',
+        '/user/login',
+        '/forgot-password',
+        '/reset-password',
+        '/reset-password/*',
+    ],
 
     'httpMethodsIgnored' => ['POST', 'PUT', 'PATCH', 'DELETE'],
 
@@ -120,9 +129,9 @@ return [
     |
     */
 
-    'source_locale' => 'en',
+   'source_locale' => 'ar',  
 
-    'target_locales' => [],
+    'target_locales' => ['en'],  
 
     /*
     |--------------------------------------------------------------------------
