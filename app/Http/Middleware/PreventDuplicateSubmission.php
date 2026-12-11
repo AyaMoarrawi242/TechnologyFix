@@ -29,7 +29,12 @@ class PreventDuplicateSubmission
         }
 
         // نخزن بصمة الطلب فقط، وليس محتواه (قد يحتوي على كلمة مرور).
-        $data = $request->except(['_token', '_method']);
+        $data = $request->input();
+        unset($data['_token'], $data['_method']);
+
+        if ($request->allFiles()) {
+            return $next($request);
+        }
         $key = 'tf-submit:' . hash_hmac('sha256', serialize([
             $request->session()->getId(),
             $guard,
