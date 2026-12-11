@@ -27,7 +27,7 @@
         </div>
     </div>
     <div class="tf-field">
-        <label for="address">{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Address') }}</label>
+        <label for="address">{{ __('website.fields.address') }}</label>
         <input id="address" name="address" type="text"
             value="{{ old('address', $employee->address) }}">
         @error('address')
@@ -37,12 +37,12 @@
 </div>
 
 <div class="tf-panel">
-    <h3 class="tf-sp-section-title">{{ (Multira::getCurrentLocale() === 'ar' ? 'بيانات العمل' : 'Employment information') }}</h3>
+    <h3 class="tf-sp-section-title">{{ __('website.hr.employees.section.employment') }}</h3>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="user_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'حساب المستخدم' : 'User account') }}</label>
+            <label for="user_id">{{ __('website.fields.user_account') }}</label>
             <select id="user_id" name="user_id">
-                <option value="">{{ (Multira::getCurrentLocale() === 'ar' ? 'بدون' : 'None') }}</option>
+                <option value="">{{ __('website.common.none') }}</option>
                 @foreach ($users as $user)
                     <option value="{{ $user->id }}" @selected((string) old('user_id', $employee->user_id) === (string) $user->id)>
                         {{ $user->name }}
@@ -54,9 +54,9 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="department_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'القسم' : 'Department') }}</label>
+            <label for="department_id">{{ __('website.fields.department') }}</label>
             <select id="department_id" name="department_id">
-                <option value="">{{ (Multira::getCurrentLocale() === 'ar' ? 'بدون' : 'None') }}</option>
+                <option value="">{{ __('website.common.none') }}</option>
                 @foreach ($departments as $department)
                     <option value="{{ $department->id }}" @selected((string) old('department_id', $employee->department_id) === (string) $department->id)>
                         {{ $department->name }}
@@ -70,7 +70,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="job_title">{{ (Multira::getCurrentLocale() === 'ar' ? 'المسمى الوظيفي' : 'Job title') }}</label>
+            <label for="job_title">{{ __('website.fields.job_title') }}</label>
             <input id="job_title" name="job_title" type="text" maxlength="255"
                 value="{{ old('job_title', $employee->job_title) }}">
             @error('job_title')
@@ -78,10 +78,10 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="is_manager">{{ (Multira::getCurrentLocale() === 'ar' ? 'مدير' : 'Is manager') }}</label>
+            <label for="is_manager">{{ __('website.fields.is_manager') }}</label>
             <select id="is_manager" name="is_manager">
-                <option value="0" @selected((string) old('is_manager', (int) $employee->is_manager) === '0')>{{ (Multira::getCurrentLocale() === 'ar' ? 'لا' : 'No') }}</option>
-                <option value="1" @selected((string) old('is_manager', (int) $employee->is_manager) === '1')>{{ (Multira::getCurrentLocale() === 'ar' ? 'نعم' : 'Yes') }}</option>
+                <option value="0" @selected((string) old('is_manager', (int) $employee->is_manager) === '0')>{{ __('website.common.no') }}</option>
+                <option value="1" @selected((string) old('is_manager', (int) $employee->is_manager) === '1')>{{ __('website.common.yes') }}</option>
             </select>
             @error('is_manager')
                 <div class="error">{{ $message }}</div>
@@ -90,7 +90,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="hire_date">{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ التوظيف' : 'Hire date') }}</label>
+            <label for="hire_date">{{ __('website.fields.hire_date') }}</label>
             <input id="hire_date" name="hire_date" type="date"
                 value="{{ old('hire_date', $employee->hire_date?->format('Y-m-d')) }}">
             @error('hire_date')
@@ -98,7 +98,7 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="salary">{{ (Multira::getCurrentLocale() === 'ar' ? 'الراتب' : 'Salary') }}</label>
+            <label for="salary">{{ __('website.fields.salary') }}</label>
             <input id="salary" name="salary" type="number" min="0" step="0.01"
                 value="{{ old('salary', $employee->salary) }}">
             @error('salary')
@@ -116,10 +116,10 @@
                 {{ __('website.status.inactive') }}
             </option>
             <option value="on_leave" @selected(old('status', $employee->status ?? 'active') === 'on_leave')>
-                {{ (Multira::getCurrentLocale() === 'ar' ? 'في إجازة' : 'On leave') }}
+                {{ __('website.status.on_leave') }}
             </option>
             <option value="terminated" @selected(old('status', $employee->status ?? 'active') === 'terminated')>
-                {{ (Multira::getCurrentLocale() === 'ar' ? 'منتهي الخدمة' : 'Terminated') }}
+                {{ __('website.status.terminated') }}
             </option>
         </select>
         @error('status')

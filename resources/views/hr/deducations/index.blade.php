@@ -29,11 +29,11 @@
             <table class="tf-table">
                 <thead>
                     <tr>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Title') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'المبلغ' : 'Amount') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'التاريخ' : 'Date') }}</th>
+                        <th>{{ __('website.fields.employee') }}</th>
+                        <th>{{ __('website.fields.title') }}</th>
+                        <th>{{ __('website.fields.type') }}</th>
+                        <th>{{ __('website.fields.amount') }}</th>
+                        <th>{{ __('website.fields.date') }}</th>
                         <th>{{ __('website.fields.notes') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>
@@ -43,7 +43,7 @@
                         <tr>
                             <td>{{ $deducation->employee?->name ?? '—' }}</td>
                             <td>{{ $deducation->title ?: '—' }}</td>
-                            <td>{{ match ($deducation->type) { 'late' => (Multira::getCurrentLocale() === 'ar' ? 'تأخير' : 'Late'), 'absence' => (Multira::getCurrentLocale() === 'ar' ? 'غياب' : 'Absence'), 'loan' => (Multira::getCurrentLocale() === 'ar' ? 'سلفة' : 'Loan'), 'penalty' => (Multira::getCurrentLocale() === 'ar' ? 'جزاء' : 'Penalty'), 'tax' => (Multira::getCurrentLocale() === 'ar' ? 'ضريبة' : 'Tax'), 'other' => (Multira::getCurrentLocale() === 'ar' ? 'أخرى' : 'Other'), default => $deducation->type ?: '—' } }}</td>
+                            <td>{{ match ($deducation->type) { 'late' => __('website.hr.deducations.type.late'), 'absence' => __('website.hr.deducations.type.absence'), 'loan' => __('website.hr.deducations.type.loan'), 'penalty' => __('website.hr.deducations.type.penalty'), 'tax' => __('website.hr.deducations.type.tax'), 'other' => __('website.hr.deducations.type.other'), default => $deducation->type ?: '—' } }}</td>
                             <td>{{ $deducation->amount !== null ? number_format((float) $deducation->amount, 2) : '—' }}</td>
                             <td>{{ $deducation->date?->format('Y-m-d') ?? '—' }}</td>
                             <td>{{ $deducation->notes ? \Illuminate\Support\Str::limit($deducation->notes, 50) : '—' }}</td>

@@ -1,5 +1,5 @@
 <div class="tf-panel">
-    <h3 class="tf-sp-section-title">{{ (Multira::getCurrentLocale() === 'ar' ? 'بيانات القسم' : 'Department information') }}</h3>
+    <h3 class="tf-sp-section-title">{{ __('website.hr.departments.section.basic') }}</h3>
     <div class="tf-field">
         <label for="name">{{ __('website.fields.name') }} *</label>
         <input id="name" name="name" type="text" maxlength="255" required
@@ -10,9 +10,9 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="manager_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'المدير' : 'Manager') }}</label>
+            <label for="manager_id">{{ __('website.fields.manager') }}</label>
             <select id="manager_id" name="manager_id">
-                <option value="">{{ (Multira::getCurrentLocale() === 'ar' ? 'بدون' : 'None') }}</option>
+                <option value="">{{ __('website.common.none') }}</option>
                 @foreach ($employees as $employee)
                     <option value="{{ $employee->id }}" @selected((string) old('manager_id', $department->manager_id) === (string) $employee->id)>
                         {{ $employee->name }}
@@ -39,7 +39,7 @@
         </div>
     </div>
     <div class="tf-field">
-        <label for="description">{{ (Multira::getCurrentLocale() === 'ar' ? 'الوصف' : 'Description') }}</label>
+        <label for="description">{{ __('website.fields.description') }}</label>
         <textarea id="description" name="description" rows="5">{{ old('description', $department->description) }}</textarea>
         @error('description')
             <div class="error">{{ $message }}</div>

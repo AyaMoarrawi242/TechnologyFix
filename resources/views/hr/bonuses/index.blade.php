@@ -29,11 +29,11 @@
             <table class="tf-table">
                 <thead>
                     <tr>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Title') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'المبلغ' : 'Amount') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'التاريخ' : 'Date') }}</th>
+                        <th>{{ __('website.fields.employee') }}</th>
+                        <th>{{ __('website.fields.title') }}</th>
+                        <th>{{ __('website.fields.type') }}</th>
+                        <th>{{ __('website.fields.amount') }}</th>
+                        <th>{{ __('website.fields.date') }}</th>
                         <th>{{ __('website.fields.notes') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>
@@ -43,7 +43,7 @@
                         <tr>
                             <td>{{ $bonus->employee?->name ?? '—' }}</td>
                             <td>{{ $bonus->title ?: '—' }}</td>
-                            <td>{{ match ($bonus->type) { 'performance' => (Multira::getCurrentLocale() === 'ar' ? 'الأداء' : 'Performance'), 'overtime' => (Multira::getCurrentLocale() === 'ar' ? 'عمل إضافي' : 'Overtime'), 'holiday' => (Multira::getCurrentLocale() === 'ar' ? 'عطلة' : 'Holiday'), 'commission' => (Multira::getCurrentLocale() === 'ar' ? 'عمولة' : 'Commission'), 'other' => (Multira::getCurrentLocale() === 'ar' ? 'أخرى' : 'Other'), default => $bonus->type ?: '—' } }}</td>
+                            <td>{{ match ($bonus->type) { 'performance' => __('website.hr.bonuses.type.performance'), 'overtime' => __('website.hr.bonuses.type.overtime'), 'holiday' => __('website.hr.bonuses.type.holiday'), 'commission' => __('website.hr.bonuses.type.commission'), 'other' => __('website.hr.bonuses.type.other'), default => $bonus->type ?: '—' } }}</td>
                             <td>{{ $bonus->amount !== null ? number_format((float) $bonus->amount, 2) : '—' }}</td>
                             <td>{{ $bonus->date?->format('Y-m-d') ?? '—' }}</td>
                             <td>{{ $bonus->notes ? \Illuminate\Support\Str::limit($bonus->notes, 50) : '—' }}</td>

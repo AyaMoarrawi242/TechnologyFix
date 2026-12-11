@@ -1,7 +1,7 @@
 <div class="tf-panel">
-    <h3 class="tf-sp-section-title">{{ (Multira::getCurrentLocale() === 'ar' ? 'بيانات الخصم' : 'Deduction information') }}</h3>
+    <h3 class="tf-sp-section-title">{{ __('website.hr.deducations.section.basic') }}</h3>
     <div class="tf-field">
-        <label for="employee_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }} *</label>
+        <label for="employee_id">{{ __('website.fields.employee') }} *</label>
         <select id="employee_id" name="employee_id" required>
             <option value="">—</option>
             @foreach ($employees as $employee)
@@ -16,7 +16,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="title">{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Title') }} *</label>
+            <label for="title">{{ __('website.fields.title') }} *</label>
             <input id="title" name="title" type="text" maxlength="255" required
                 value="{{ old('title', $deducation->title) }}">
             @error('title')
@@ -24,25 +24,25 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="type">{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }} *</label>
+            <label for="type">{{ __('website.fields.type') }} *</label>
             <select id="type" name="type" required>
                 <option value="late" @selected(old('type', $deducation->type ?? 'other') === 'late')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'تأخير' : 'Late') }}
+                    {{ __('website.hr.deducations.type.late') }}
                 </option>
                 <option value="absence" @selected(old('type', $deducation->type ?? 'other') === 'absence')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'غياب' : 'Absence') }}
+                    {{ __('website.hr.deducations.type.absence') }}
                 </option>
                 <option value="loan" @selected(old('type', $deducation->type ?? 'other') === 'loan')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'سلفة' : 'Loan') }}
+                    {{ __('website.hr.deducations.type.loan') }}
                 </option>
                 <option value="penalty" @selected(old('type', $deducation->type ?? 'other') === 'penalty')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'جزاء' : 'Penalty') }}
+                    {{ __('website.hr.deducations.type.penalty') }}
                 </option>
                 <option value="tax" @selected(old('type', $deducation->type ?? 'other') === 'tax')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'ضريبة' : 'Tax') }}
+                    {{ __('website.hr.deducations.type.tax') }}
                 </option>
                 <option value="other" @selected(old('type', $deducation->type ?? 'other') === 'other')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'أخرى' : 'Other') }}
+                    {{ __('website.hr.deducations.type.other') }}
                 </option>
             </select>
             @error('type')
@@ -52,7 +52,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="amount">{{ (Multira::getCurrentLocale() === 'ar' ? 'المبلغ' : 'Amount') }} *</label>
+            <label for="amount">{{ __('website.fields.amount') }} *</label>
             <input id="amount" name="amount" type="number" min="0" step="0.01" required
                 value="{{ old('amount', $deducation->amount) }}">
             @error('amount')
@@ -60,7 +60,7 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="date">{{ (Multira::getCurrentLocale() === 'ar' ? 'التاريخ' : 'Date') }} *</label>
+            <label for="date">{{ __('website.fields.date') }} *</label>
             <input id="date" name="date" type="date" required
                 value="{{ old('date', $deducation->date?->format('Y-m-d')) }}">
             @error('date')

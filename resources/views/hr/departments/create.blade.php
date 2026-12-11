@@ -4,14 +4,14 @@
     $routePrefix = $isAdmin ? 'admin.' : 'user.';
 @endphp
 @extends($layout)
-@section('title', (Multira::getCurrentLocale() === 'ar' ? 'إضافة قسم' : 'Add department'))
-@section('page-title', (Multira::getCurrentLocale() === 'ar' ? 'إضافة قسم' : 'Add department'))
+@section('title', __('website.hr.departments.create_title'))
+@section('page-title', __('website.hr.departments.create_title'))
 @section('content')
     <div class="tf-page-head">
         <div>
-            <h2 style="margin:0;font-size:1.15rem">{{ (Multira::getCurrentLocale() === 'ar' ? 'إضافة قسم' : 'Add department') }}</h2>
+            <h2 style="margin:0;font-size:1.15rem">{{ __('website.hr.departments.create_title') }}</h2>
             <p style="margin:0.35rem ; color:var(--tf-muted) ; font-size:0.9rem">
-                {{ (Multira::getCurrentLocale() === 'ar' ? 'أدخل بيانات القسم.' : 'Enter department information.') }}
+                {{ __('website.hr.departments.create_subtitle') }}
             </p>
         </div>
         <a href="{{ route($routePrefix . 'hr.departments.index') }}" class="tf-btn tf-btn--ghost">

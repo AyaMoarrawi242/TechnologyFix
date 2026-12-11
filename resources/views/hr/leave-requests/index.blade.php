@@ -29,11 +29,11 @@
             <table class="tf-table">
                 <thead>
                     <tr>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ البداية' : 'Start date') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ النهاية' : 'End date') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'عدد الأيام' : 'Days') }}</th>
+                        <th>{{ __('website.fields.employee') }}</th>
+                        <th>{{ __('website.fields.type') }}</th>
+                        <th>{{ __('website.fields.start_date') }}</th>
+                        <th>{{ __('website.fields.end_date') }}</th>
+                        <th>{{ __('website.fields.days') }}</th>
                         <th>{{ __('website.fields.status') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>
@@ -42,7 +42,7 @@
                     @forelse($leaveRequests as $leaveRequest)
                         <tr>
                             <td>{{ $leaveRequest->employee?->name ?? '—' }}</td>
-                            <td>{{ match ($leaveRequest->type) { 'annual' => (Multira::getCurrentLocale() === 'ar' ? 'سنوية' : 'Annual'), 'sick' => (Multira::getCurrentLocale() === 'ar' ? 'مرضية' : 'Sick'), 'unpaid' => (Multira::getCurrentLocale() === 'ar' ? 'غير مدفوعة' : 'Unpaid'), 'emergency' => (Multira::getCurrentLocale() === 'ar' ? 'طارئة' : 'Emergency'), default => $leaveRequest->type ?: '—' } }}</td>
+                            <td>{{ match ($leaveRequest->type) { 'annual' => __('website.hr.leave-requests.type.annual'), 'sick' => __('website.hr.leave-requests.type.sick'), 'unpaid' => __('website.hr.leave-requests.type.unpaid'), 'emergency' => __('website.hr.leave-requests.type.emergency'), default => $leaveRequest->type ?: '—' } }}</td>
                             <td>{{ $leaveRequest->start_date?->format('Y-m-d') ?? '—' }}</td>
                             <td>{{ $leaveRequest->end_date?->format('Y-m-d') ?? '—' }}</td>
                             <td>{{ $leaveRequest->days ?? '—' }}</td>

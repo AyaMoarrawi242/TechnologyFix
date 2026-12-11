@@ -32,8 +32,8 @@
                         <th>{{ __('website.fields.name') }}</th>
                         <th>{{ __('website.fields.email') }}</th>
                         <th>{{ __('website.fields.phone') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'القسم' : 'Department') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'المسمى الوظيفي' : 'Job title') }}</th>
+                        <th>{{ __('website.fields.department') }}</th>
+                        <th>{{ __('website.fields.job_title') }}</th>
                         <th>{{ __('website.fields.status') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>
@@ -46,7 +46,7 @@
                             <td>{{ $employee->phone ?: '—' }}</td>
                             <td>{{ $employee->department?->name ?? '—' }}</td>
                             <td>{{ $employee->job_title ?: '—' }}</td>
-                            <td>{{ match ($employee->status) { 'active' => __('website.status.active'), 'inactive' => __('website.status.inactive'), 'on_leave' => (Multira::getCurrentLocale() === 'ar' ? 'في إجازة' : 'On leave'), 'terminated' => (Multira::getCurrentLocale() === 'ar' ? 'منتهي الخدمة' : 'Terminated'), default => $employee->status ?: '—' } }}</td>
+                            <td>{{ match ($employee->status) { 'active' => __('website.status.active'), 'inactive' => __('website.status.inactive'), 'on_leave' => __('website.status.on_leave'), 'terminated' => __('website.status.terminated'), default => $employee->status ?: '—' } }}</td>
                             <td>
                                 <div class="tf-table__actions">
                                     <a href="{{ route($routePrefix . 'hr.employees.show', $employee) }}"
