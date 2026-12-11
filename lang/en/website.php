@@ -370,4 +370,11 @@ return [
     'profile.password_hint' => 'Leave blank if you do not want to change your password.',
     'auth.password_confirmation' => 'Confirm password',
     'profile.updated' => 'Profile updated',
+
+    //employee accounts and submissions
+    'hr.employees.account_hint' => 'To create a login account, enter a password and its confirmation. The employee will use the email above to log in. Alternatively, select an existing unlinked account. On edit, both may be left blank.',
+    'hr.employees.existing_account' => 'Existing account',
+    'hr.employees.account_conflict' => 'This email or login account is already in use.',
+    'actions.saving' => 'Saving...',
+    'common.submission_in_progress' => 'This request has already been submitted. Please wait before trying again.',
 ];

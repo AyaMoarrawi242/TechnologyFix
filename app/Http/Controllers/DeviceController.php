@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Models\Customer;
+use Illuminate\Validation\Rule;
 
 class DeviceController extends Controller
 {
@@ -61,7 +62,7 @@ class DeviceController extends Controller
             'device_type'    => 'required|in:laptop,phone,other',
             'brand'          => 'required|string|max:255',
             'model'          => 'required|string|max:255',
-            'serial_or_imei' => 'nullable|string|max:255',
+            'serial_or_imei' => ['nullable', 'string', 'max:255', Rule::unique('devices', 'serial_or_imei')->ignore($request->route('device')?->id)],
             'notes'          => 'nullable|string',
         ]);
     }
