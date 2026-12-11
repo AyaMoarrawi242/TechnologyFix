@@ -365,4 +365,9 @@ return [
     'invoices.section.payment' => 'Payment information',
     'invoices.method.cash' => 'Cash',
     'invoices.method.other' => 'Other',
+
+    //profile
+    'profile.password_hint' => 'Leave blank if you do not want to change your password.',
+    'auth.password_confirmation' => 'Confirm password',
+    'profile.updated' => 'Profile updated',
 ];

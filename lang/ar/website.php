@@ -362,4 +362,9 @@ return [
   'invoices.section.payment' => 'بيانات الدفع',
   'invoices.method.cash' => 'نقداً',
   'invoices.method.other' => 'أخرى',
+
+  //profile
+  'profile.password_hint' => 'اتركها فارغة إن لم ترد تغيير كلمة المرور.',
+  'auth.password_confirmation' => 'تأكيد كلمة المرور',
+  'profile.updated' => 'تم تحديث الملف الشخصي',
 ];
