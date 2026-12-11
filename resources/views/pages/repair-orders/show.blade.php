@@ -158,7 +158,7 @@
                                 <td>{{ $usage->unit_price }}</td>
                                 <td>
                                     <form method="POST"
-                                        action="{{ route($routePrefix . 'repair-orders.parts.destroy', [$repairOrder, $usge]) }}"
+                                        action="{{ route($routePrefix . 'repair-orders.parts.destroy', [$repairOrder, $usage]) }}"
                                         onsubmit="return confirm(@json(__('website.common.confirm_delete')))">
                                         @csrf
                                         @method('DELETE')

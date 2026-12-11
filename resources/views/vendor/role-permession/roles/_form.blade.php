@@ -3,9 +3,9 @@
 @endphp
 
 <div class="rp-field">
-    <label for="name">Role name</label>
+    <label for="name">{{ __('website.roles.ui.role_name') }}</label>
     <input id="name" type="text" name="name" value="{{ old('name', $role->name ?? '') }}" required maxlength="255"
-        placeholder="e.g. Editor">
+        placeholder="{{ __('website.roles.ui.role_name_placeholder') }}">
 </div>
 
 <div class="rp-field">

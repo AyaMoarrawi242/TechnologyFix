@@ -1,13 +1,13 @@
 @extends('role-permession::layouts.ui')
 
-@section('title', __('website.ui.create_title'))
+@section('title', __('website.roles.ui.create_title'))
 
 @section('content')
     @php $namePrefix = config('role-permession.ui.route_name_prefix', 'role-permession.'); @endphp
 
     <div class="rp-card">
         <div class="rp-card-head">
-            <h1>{{ __('roles.ui.create_button') }}</h1>
+            <h1>{{ __('website.roles.ui.create_title') }}</h1>
             <a class="rp-btn rp-btn-secondary"
                 href="{{ route($namePrefix . 'roles.index') }}">{{ __('website.actions.back') }}</a>
         </div>
@@ -16,9 +16,9 @@
                 @csrf
                 @include('role-permession::roles._form')
                 <div class="rp-footer-actions">
-                    <button type="submit" class="rp-btn rp-btn-primary">{{ __('website.ui.create_title') }}</button>
+                    <button type="submit" class="rp-btn rp-btn-primary">{{ __('website.roles.ui.create_button') }}</button>
                     <a class="rp-btn rp-btn-secondary"
-                        href="{{ route($namePrefix . 'roles.index') }}">{{__('website.actions.cancel')}}</a>
+                        href="{{ route($namePrefix . 'roles.index') }}">{{ __('website.actions.cancel') }}</a>
                 </div>
             </form>
         </div>

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Admin;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Melbedran\Multira\Facades\Multira;
@@ -21,6 +23,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Admin panel is full-access; staff (web User) uses roles/abilities.
+        Gate::before(function ($user, $ability) {
+            if ($user instanceof Admin) {
+                return true;
+            }
+
+            return null;
+        });
+
         View::prependNamespace('multira', resource_path('views/vendor/multira'));
 
         if ($this->app->runningInConsole()) {

@@ -35,18 +35,17 @@ class PreventDuplicateSubmission
         if ($request->allFiles()) {
             return $next($request);
         }
+        // Fingerprint by user + route + payload (not session id — it can change between posts).
         $key = 'tf-submit:' . hash_hmac('sha256', serialize([
-            $request->session()->getId(),
             $guard,
             $user->getAuthIdentifier(),
             $route,
             $request->method(),
-            $request->path(),
             $data,
         ]), (string) config('app.key'));
 
-        // أقفال مشتركة بين الطلبات باستخدام جدول cache_locks الموجود.
-        $cache = Cache::store('database');
+        // Use the app cache store (database in prod, array in tests via phpunit.xml).
+        $cache = Cache::store();
         $lock = $cache->lock($key . ':lock', 120);
 
         if (!$lock->get()) {
@@ -62,11 +61,11 @@ class PreventDuplicateSubmission
 
             $response = $next($request);
 
-            // لا نمنع إعادة الإرسال عند حدوث أخطاء التحقق أو فشل العملية.
+            // Remember successful redirects so an identical retry is treated as already done.
+            // Skip when validation/errors exist so the user can fix and resubmit.
             if ($response->isRedirection()
                 && $response->headers->has('Location')
-                && $request->session()->has('success')
-                && !$request->session()->has('errors')) {
+                && ! $request->session()->has('errors')) {
                 $cache->put($key, $response->headers->get('Location'), 30);
             }
 

@@ -1,6 +1,6 @@
 @extends('layouts.front')
 
-@section('title', __('websitenav.spare_parts'). '|')
+@section('title', __('website.front.hero_title') . ' | ' . __('website.app.name'))
 
 @section('content')
     <section class="tf-hero">

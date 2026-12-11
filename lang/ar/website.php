@@ -1,6 +1,8 @@
 <?php
 return [
 
+  'app.name' => 'TechnologyFix',
+
   'customers.created' => 'تم إضافة العميل بنجاح',
   'customers.updated' => 'تم تحديث العميل بنجاح',
   'customers.deleted' => 'تم حذف العميل بنجاح',
@@ -100,12 +102,16 @@ return [
   'actions.edit' => 'تعديل',
   'actions.delete' => 'حذف',
   'actions.save' => 'حفظ',
+  'actions.saving' => 'جاري الحفظ...',
   'actions.cancel' => 'إلغاء',
+  'profile.password_hint' => 'اترك الحقل فارغاً إذا لم ترد تغيير كلمة المرور.',
+  'profile.updated' => 'تم تحديث الملف الشخصي بنجاح',
   'actions.back' => 'رجوع',
   'actions.show' => 'عرض',
   'actions.search' => 'بحث',
   'common.actions' => 'إجراءات',
   'common.empty' => 'لا توجد بيانات',
+  'common.submission_in_progress' => 'جاري معالجة الطلب، يرجى الانتظار.',
   'common.confirm_delete' => 'هل أنت متأكد من الحذف؟',
 
   'fields.name' => 'الاسم',
@@ -259,6 +265,50 @@ return [
   'fields.received_at' => 'تاريخ الاستلام',
   'fields.delivered_at' => 'تاريخ التسليم',
 
+  // invoices
+  'invoices.create_title' => 'إضافة فاتورة',
+  'invoices.create_subtitle' => 'اربط الفاتورة بطلب تصليح وسجّل التكاليف والدفع.',
+  'invoices.edit_title' => 'تعديل الفاتورة',
+  'invoices.edit_subtitle' => 'حدّث التكاليف وحالة الدفع والملاحظات.',
+  'invoices.show_title' => 'تفاصيل الفاتورة',
+  'invoices.section.basic' => 'بيانات الفاتورة',
+  'invoices.section.costs' => 'التكاليف',
+  'invoices.section.payment' => 'الدفع',
+  'invoices.method.cash' => 'نقداً',
+  'invoices.method.other' => 'أخرى',
+  'fields.invoice_number' => 'رقم الفاتورة',
+  'fields.repair_order' => 'طلب التصليح',
+  'fields.labor_cost' => 'تكلفة العمل',
+  'fields.parts_cost' => 'تكلفة القطع',
+  'fields.total_amount' => 'المبلغ الإجمالي',
+  'fields.payment_status' => 'حالة الدفع',
+  'fields.payment_method' => 'طريقة الدفع',
+  'fields.paid_amount' => 'المبلغ المدفوع',
+  'fields.payment_notes' => 'ملاحظات الدفع',
+
+  // categories
+  'categories.create_title' => 'إضافة فئة',
+  'categories.create_subtitle' => 'أنشئ فئة لتنظيم منتجات المتجر.',
+  'categories.edit_title' => 'تعديل الفئة',
+  'categories.edit_subtitle' => 'حدّث الاسم والوصف والحالة.',
+  'categories.show_title' => 'تفاصيل الفئة',
+  'categories.section.basic' => 'بيانات الفئة',
+  'categories.products_title' => 'منتجات الفئة',
+  'categories.no_products' => 'لا توجد منتجات في هذه الفئة.',
+
+  // products
+  'products.create_title' => 'إضافة منتج',
+  'products.create_subtitle' => 'أدخل بيانات المنتج والسعر والمخزون.',
+  'products.edit_title' => 'تعديل المنتج',
+  'products.edit_subtitle' => 'حدّث التصنيف والسعر والكمية والحالة.',
+  'products.show_title' => 'تفاصيل المنتج',
+  'products.section.basic' => 'بيانات المنتج',
+  'products.section.inventory' => 'السعر والمخزون',
+  'fields.category' => 'الفئة',
+  'fields.price' => 'السعر',
+  'fields.image' => 'الصورة',
+  'common.all' => 'الكل',
+
   // HR (unified with project i18n style)
   'common.no' => 'لا',
   'common.none' => 'بدون',
@@ -299,7 +349,7 @@ return [
     'auth.password_confirmation' => 'تأكيد كلمة المرور',
   'hr.employees.section.roles' => 'الأدوار والصلاحيات',
   'hr.employees.roles_hint' => 'تُطبَّق على حساب الدخول المرتبط. يلزم إنشاء حساب أو اختياره أولاً.',
-  'hr.employees.super_admin_hint' => 'يمنح كل الصلاحيات لحساب دخول الموظف.',
+  'hr.employees.super_admin_hint' => 'يتجاوز الأدوار المحددة ويمنح كل الصلاحيات.',
   'hr.employees.no_roles' => 'لا توجد أدوار بعد. يمكن إنشاؤها من صفحة الأدوار والصلاحيات.',
   'fields.super_admin' => 'مدير أعلى',
   'fields.year' => 'السنة',

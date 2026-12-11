@@ -29,6 +29,11 @@ return Application::configure(basePath: dirname(__DIR__))
             return route('home');
         });
 
+        // Route middleware used as canAbility:ability.code (Blade directive is separate).
+        $middleware->alias([
+            'canAbility' => \Illuminate\Auth\Middleware\Authorize::class,
+        ]);
+
         $middleware->web(append: [
             ApplyMultiraSessionLocale::class,
             PreventDuplicateSubmission::class,

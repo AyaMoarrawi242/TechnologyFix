@@ -202,18 +202,6 @@
         <p style="margin:0 0 0.75rem;color:var(--tf-muted);font-size:0.85rem">
             {{ __('website.hr.employees.roles_hint') }}
         </p>
-        <div class="tf-field">
-            <label class="tf-check" for="super_admin">
-                <input id="super_admin" name="super_admin" type="checkbox" value="1" @checked($isSuperAdmin)>
-                <span>{{ __('website.fields.super_admin') }}</span>
-            </label>
-            <p style="margin:0.35rem 0 0;color:var(--tf-muted);font-size:0.85rem">
-                {{ __('website.hr.employees.super_admin_hint') }}
-            </p>
-            @error('super_admin')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
         <div class="tf-field" style="display:flex;flex-wrap:wrap;gap:0.6rem">
             @forelse ($roles ?? [] as $role)
                 <label class="tf-check"
@@ -234,6 +222,19 @@
         @error('roles.*')
             <div class="error">{{ $message }}</div>
         @enderror
+
+        <div class="tf-field" style="margin-top:1rem;padding:0.75rem;border:1px solid color-mix(in srgb, #c45c26 35%, var(--tf-border));border-radius:8px;background:color-mix(in srgb, #c45c26 8%, transparent)">
+            <label class="tf-check" for="super_admin">
+                <input id="super_admin" name="super_admin" type="checkbox" value="1" @checked($isSuperAdmin)>
+                <span>{{ __('website.fields.super_admin') }}</span>
+            </label>
+            <p style="margin:0.35rem 0 0;color:var(--tf-muted);font-size:0.85rem">
+                {{ __('website.hr.employees.super_admin_hint') }}
+            </p>
+            @error('super_admin')
+                <div class="error">{{ $message }}</div>
+            @enderror
+        </div>
     </div>
 @endif
 
