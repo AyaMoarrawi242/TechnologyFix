@@ -39,22 +39,25 @@
                 <tbody>
                     @forelse($customers as $customer)
                         <tr>
-                            <td>{{ $customer->name }}</td>
+                            <td>{{ $customer->getTranslation('name') }}</td>
                             <td>
                                 @if ($customer->email)
-                                    <a href="mailto:{{ $customer->email }}">{{ $customer->email }}</a>
+                                    <a class="tf-contact-link"
+                                        href="mailto:{{ $customer->email }}">{{ $customer->email }}</a>
                                 @else
                                     —
                                 @endif
                             </td>
                             <td>
                                 @if ($customer->phone)
-                                    <a href="tel:{{ $customer->phone }}">{{ $customer->phone }}</a>
+                                    <a class="tf-contact-link"
+                                        href="tel:{{ $customer->phone }}">{{ $customer->phone }}</a>
                                 @else
                                     —
                                 @endif
                             </td>
-                            <td>{{ $customer->notes ? \Illuminate\Support\Str::limit($customer->notes, 50) : '—' }}</td>
+                            <td>{{ $customer->notes ? \Illuminate\Support\Str::limit($customer->getTranslation('notes'), 50) : '—' }}
+                            </td>
                             <td>
                                 <div class="tf-table__actions">
                                     <a href="{{ route($routePrefix . 'customers.show', $customer) }}"
@@ -89,7 +92,7 @@
                                             </button>
                                         </form>
                                         @endcanAbility
-                                        @endif
+                                    @endif
                                 </div>
                             </td>
                         </tr>

@@ -48,13 +48,13 @@
         <dl class="tf-show-grid">
             <div>
                 <dt>{{ __('website.fields.name') }}</dt>
-                <dd>{{ $customer->name }}</dd>
+                <dd>{{ $customer->getTranslation('name') }}</dd>
             </div>
             <div>
                 <dt>{{ __('website.fields.email') }}</dt>
                 <dd>
                     @if ($customer->email)
-                        <a href="mailto:{{ $customer->email }}">{{ $customer->email }}</a>
+                        <a class="tf-contact-link" href="mailto:{{ $customer->email }}">{{ $customer->email }}</a>
                     @else
                         —
                     @endif
@@ -64,7 +64,7 @@
                 <dt>{{ __('website.fields.phone') }}</dt>
                 <dd>
                     @if ($customer->phone)
-                        <a href="tel:{{ $customer->phone }}">{{ $customer->phone }}</a>
+                        <a class="tf-contact-link" href="tel:{{ $customer->phone }}">{{ $customer->phone }}</a>
                     @else
                         —
                     @endif
@@ -72,7 +72,7 @@
             </div>
             <div style="grid-column:1/-1">
                 <dt>{{ __('website.fields.notes') }}</dt>
-                <dd style="white-space:pre-wrap">{{ $customer->notes ?: '—' }}</dd>
+                <dd style="white-space:pre-wrap">{{ $customer->getTranslation('notes') ?: '—' }}</dd>
             </div>
         </dl>
     </div>

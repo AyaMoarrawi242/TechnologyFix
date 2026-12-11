@@ -129,9 +129,9 @@ return [
     |
     */
 
-   'source_locale' => 'ar',  
+    'source_locale' => 'ar',
 
-    'target_locales' => ['en'],  
+    'target_locales' => ['en'],
 
     /*
     |--------------------------------------------------------------------------
@@ -146,8 +146,8 @@ return [
     */
 
     'groups' => [
-        // 'posts' => \App\Models\Post::class,
-        // 'pages' => \App\Models\Page::class,
+        'devices' => \App\Models\Device::class,
+        'customers'=>\App\Models\Customer::class ,
     ],
 
     /*

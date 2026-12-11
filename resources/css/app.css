@@ -1,4 +1,5 @@
 ﻿@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "tom-select/dist/css/tom-select.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -98,6 +99,40 @@
     gap: 0.5rem;
     color: var(--tf-text);
     text-decoration: none;
+}
+
+.tf-topbar__logout-form {
+    margin: 0;
+}
+.tf-topbar__logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* مبدّل اللغة — اللغة النشطة لون ثابت؛ الرابط غير النشط يتغيّر عند الهوفر */
+.tf-locale-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+.tf-locale-switcher__current {
+    color: var(--tf-text);
+    font-weight: 700;
+    cursor: default;
+}
+.tf-locale-switcher__link {
+    color: var(--tf-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.tf-locale-switcher__link:hover {
+    color: var(--tf-accent);
+}
+.tf-locale-switcher__sep {
+    color: var(--tf-muted);
+    opacity: 0.7;
 }
 
 .tf-content {
@@ -300,7 +335,8 @@
         padding: 1rem;
     }
 
-    .tf-topbar__profile span {
+    .tf-topbar__profile span,
+    .tf-topbar__logout span {
         display: none;
     }
 }
@@ -424,6 +460,17 @@
     display: flex;
     gap: 0.4rem;
     flex-wrap: wrap;
+}
+
+/* روابط إيميل / هاتف — تغيير اللون عند الـ hover */
+.tf-contact-link {
+    color: var(--tf-info);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.tf-contact-link:hover {
+    color: var(--tf-accent);
+    text-decoration: underline;
 }
 
 .tf-page-head__title {
@@ -1541,7 +1588,7 @@
 .tf-show-grid {
     display: grid;
     gap: 0.65rem 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 .tf-show-grid dt {
     color: var(--tf-muted);
@@ -1559,4 +1606,159 @@
         order: -1;
         position: static;
     }
+}
+
+/* Tom Select — searchable selects (`.tf-select-search`), dark theme overrides */
+.tf-field .ts-wrapper,
+.ts-wrapper.tf-select-search {
+    width: 100%;
+}
+.tf-field .ts-wrapper.single .ts-control,
+.ts-wrapper.single .ts-control {
+    background: var(--tf-surface-2) !important;
+    border: 1px solid var(--tf-border) !important;
+    border-radius: 10px;
+    color: var(--tf-text) !important;
+    padding: 0.5rem 0.75rem;
+    min-height: 2.75rem;
+    box-shadow: none !important;
+}
+.tf-field .ts-wrapper.single.input-active .ts-control,
+.tf-field .ts-wrapper.single.focus .ts-control,
+.ts-wrapper.single.input-active .ts-control,
+.ts-wrapper.single.focus .ts-control {
+    border-color: rgba(63, 185, 80, 0.45) !important;
+    box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.12) !important;
+}
+.tf-field .ts-wrapper .ts-control input,
+.ts-wrapper .ts-control input,
+.ts-control input {
+    color: var(--tf-text) !important;
+}
+.tf-field .ts-wrapper .item,
+.ts-wrapper .item {
+    color: var(--tf-text) !important;
+}
+.tf-field .ts-dropdown,
+.ts-wrapper .ts-dropdown,
+.ts-dropdown {
+    background: var(--tf-surface) !important;
+    border: 1px solid var(--tf-border) !important;
+    border-radius: 10px;
+    margin-top: 0.35rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    color: var(--tf-text) !important;
+}
+.tf-field .ts-dropdown .ts-dropdown-content,
+.ts-wrapper .ts-dropdown .ts-dropdown-content {
+    max-height: 16rem;
+}
+.tf-field .ts-dropdown .option,
+.tf-field .ts-dropdown [data-selectable],
+.ts-wrapper .ts-dropdown .option,
+.ts-wrapper .ts-dropdown [data-selectable],
+.ts-dropdown .option,
+.ts-dropdown [data-selectable].option {
+    padding: 0.55rem 0.75rem;
+    color: var(--tf-text) !important;
+    opacity: 1 !important;
+}
+.tf-field .ts-dropdown .option.active,
+.tf-field .ts-dropdown .active,
+.ts-wrapper .ts-dropdown .option.active,
+.ts-dropdown .active {
+    background: var(--tf-hover-ghost-bg) !important;
+    color: var(--tf-hover-ghost-text) !important;
+}
+.tf-field .ts-dropdown .option:hover,
+.tf-field .ts-dropdown .option[data-selectable]:hover,
+.ts-wrapper .ts-dropdown .option:hover,
+.ts-dropdown [data-selectable].option:hover {
+    background: rgba(63, 185, 80, 0.08) !important;
+    color: var(--tf-text) !important;
+}
+.tf-field .ts-dropdown .no-results,
+.tf-field .ts-dropdown .optgroup-header,
+.ts-dropdown .no-results,
+.ts-dropdown .optgroup-header {
+    color: var(--tf-muted) !important;
+    background: var(--tf-surface) !important;
+}
+.tf-field .ts-dropdown .dropdown-input,
+.ts-wrapper .ts-dropdown .dropdown-input {
+    border-bottom: 1px solid var(--tf-border);
+    background: var(--tf-surface-2) !important;
+}
+.tf-field .ts-dropdown .dropdown-input input,
+.ts-wrapper .ts-dropdown .dropdown-input input {
+    color: var(--tf-text) !important;
+    background: transparent !important;
+}
+.tf-field .ts-wrapper.single .ts-control::after,
+.ts-wrapper.single .ts-control::after {
+    border-color: var(--tf-muted) transparent transparent;
+}
+.tf-field .ts-wrapper.plugin-dropdown_input.focus.dropdown-active .ts-control,
+.ts-wrapper.plugin-dropdown_input.focus.dropdown-active .ts-control {
+    border-radius: 10px 10px 0 0;
+}
+.tf-field .ts-wrapper.plugin-dropdown_input.focus.dropdown-active .ts-dropdown,
+.ts-wrapper.plugin-dropdown_input.focus.dropdown-active .ts-dropdown {
+    border-radius: 0 0 10px 10px;
+    margin-top: 0;
+}
+/* منع خلفية autofill البيضاء بحقول اللوحة */
+.tf-field input:-webkit-autofill,
+.tf-field input:-webkit-autofill:hover,
+.tf-field input:-webkit-autofill:focus,
+.tf-field textarea:-webkit-autofill,
+.tf-field textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--tf-text);
+    caret-color: var(--tf-text);
+    box-shadow: 0 0 0 1000px var(--tf-surface-2) inset !important;
+    transition: background-color 99999s ease-out;
+}
+
+/* يقلّل فرض الثيم الفاتح من المتصفح على الحقول */
+.tf-field input,
+.tf-field textarea,
+.tf-field select {
+    color-scheme: dark;
+}
+
+/* Multira — Save EN / Delete EN */
+[data-multira-translations] .multira-save-btn {
+    background: transparent;
+    border: 1px solid var(--tf-border);
+    color: var(--tf-text);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+[data-multira-translations] .multira-save-btn:hover {
+    background: var(--tf-hover-ghost-bg);
+    border-color: var(--tf-hover-ghost-border);
+    color: var(--tf-hover-ghost-text); /* أخضر فاتح */
+}
+
+[data-multira-translations] .btn-outline-danger {
+    background: transparent;
+    border: 1px solid rgba(248, 81, 73, 0.45);
+    color: var(--tf-danger);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+[data-multira-translations] .btn-outline-danger:hover {
+    background: rgba(248, 81, 73, 0.15);
+    border-color: var(--tf-danger);
+    color: #ffb4af;
 }

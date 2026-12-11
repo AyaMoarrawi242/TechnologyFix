@@ -132,6 +132,7 @@ return [
     'dashboard.my_repairing' => 'My Repairing',
     'dashboard.my_ready' => 'My Ready',
 
+    'auth.logout' => 'Log out',
     'auth.sign_in' => 'Sign In',
     'auth.password' => 'Password',
     'auth.remember' => 'Remember me',
@@ -222,5 +223,20 @@ return [
     'fields.brand' => 'Brand',
     'fields.model' => 'Model',
     'fields.serial_or_imei' => 'Serial / IMEI',
+
+    //devices
+    'devices.create_title' => 'Add device',
+    'devices.create_subtitle' => 'Link a device to a customer and set type and model.',
+    'devices.edit_title' => 'Edit device',
+    'devices.edit_subtitle' => 'Update device details or linked customer.',
+    'devices.show_title' => 'Device details',
+    'devices.section.device' => 'Device details',
+    'devices.section.owner' => 'Customer',
+    'devices.repair_orders_title' => 'Repair orders',
+    'devices.no_repair_orders' => 'No repair orders for this device.',
+    'devices.type.laptop' => 'Laptop',
+    'devices.type.phone' => 'Phone',
+    'devices.type.other' => 'Other',
+    'fields.customer' => 'Customer',
 
 ];

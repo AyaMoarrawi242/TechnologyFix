@@ -14,5 +14,13 @@
             <i class="fa-solid fa-circle-user"></i>
             <span>{{ auth('web')->user()->name ?? 'User' }}</span>
         </a>
+
+        <form method="POST" action="{{ route('logout') }}" class="tf-topbar__logout-form">
+            @csrf
+            <button type="submit" class="tf-btn tf-btn--ghost tf-topbar__logout" title="{{ __('website.auth.logout') }}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>{{ __('website.auth.logout') }}</span>
+            </button>
+        </form>
     </div>
 </header>

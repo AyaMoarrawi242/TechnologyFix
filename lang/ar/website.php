@@ -130,6 +130,7 @@ return [
   'dashboard.my_repairing' => 'قيد الإصلاح عندي',
   'dashboard.my_ready' => 'جاهزة عندي',
 
+  'auth.logout' => 'تسجيل الخروج',
   'auth.sign_in' => 'تسجيل الدخول',
   'auth.password' => 'كلمة المرور',
   'auth.remember' => 'تذكرني',
@@ -220,4 +221,19 @@ return [
   'fields.brand' => 'الشركة',
   'fields.model' => 'الموديل',
   'fields.serial_or_imei' => 'الرقم التسلسلي / IMEI',
+
+  //devices
+  'devices.create_title' => 'إضافة جهاز',
+  'devices.create_subtitle' => 'اربط الجهاز بعميل وسجّل النوع والموديل.',
+  'devices.edit_title' => 'تعديل الجهاز',
+  'devices.edit_subtitle' => 'حدّث بيانات الجهاز أو العميل المرتبط.',
+  'devices.show_title' => 'تفاصيل الجهاز',
+  'devices.section.device' => 'بيانات الجهاز',
+  'devices.section.owner' => 'العميل',
+  'devices.repair_orders_title' => 'أوامر الإصلاح',
+  'devices.no_repair_orders' => 'لا توجد أوامر إصلاح لهذا الجهاز.',
+  'devices.type.laptop' => 'لابتوب',
+  'devices.type.phone' => 'هاتف',
+  'devices.type.other' => 'أخرى',
+  'fields.customer' => 'العميل',
 ];

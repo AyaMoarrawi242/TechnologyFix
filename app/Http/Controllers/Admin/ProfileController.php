@@ -13,7 +13,7 @@ class ProfileController extends Controller
     {
         $admin = Auth::guard('admin')->user();
 
-        return view('profile.edit', compact('admin'));
+        return view('dashboard.admins.profile.edit', compact('admin'));
     }
 
     public function update(Request $request)

@@ -10,6 +10,7 @@
         @error('name')
             <div class="error">{{ $message }}</div>
         @enderror
+        <x-multira-translations group="customers" field="name" :model="$customer" />
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
@@ -41,5 +42,6 @@
         @error('notes')
             <div class="error">{{ $message }}</div>
         @enderror
+        <x-multira-translations group="customers" field="notes" :model="$customer" />
     </div>
 </div>
