@@ -43,7 +43,7 @@
         <div class="tf-panel" style="max-width:40rem">
             <h3 class="tf-sp-section-title">{{ __('website.auth.password') }}</h3>
             <p class="tf-page-head__sub" style="margin-bottom:0.85rem">
-                اتركها فارغة إن لم ترد تغيير كلمة المرور.
+                {{ __('website.profile.password_hint') }}
             </p>
 
             <div class="tf-field-row">
@@ -55,7 +55,7 @@
                     @enderror
                 </div>
                 <div class="tf-field">
-                    <label for="password_confirmation">تأكيد كلمة المرور</label>
+                    <label for="password_confirmation">{{ __('website.auth.password_confirmation') }}</label>
                     <input id="password_confirmation" name="password_confirmation" type="password"
                         autocomplete="new-password">
                 </div>

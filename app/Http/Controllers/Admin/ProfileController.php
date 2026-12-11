@@ -46,6 +46,6 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('admin.profile.edit')
-            ->with('success', 'Profile updated');
+            ->with('success', __('website.profile.updated'));
     }
 }
