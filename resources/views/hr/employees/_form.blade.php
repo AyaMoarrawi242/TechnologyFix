@@ -36,26 +36,56 @@
     </div>
 </div>
 
+@if (auth('admin')->check())
+    <div class="tf-panel">
+        <h3 class="tf-sp-section-title">{{ __('website.fields.user_account') }}</h3>
+        @if ($employee->user_id)
+            <div class="tf-field">
+                <label>{{ __('website.fields.email') }}</label>
+                <p>{{ $employee->user?->email ?? '—' }}</p>
+            </div>
+        @else
+            <p class="tf-page-head__sub">{{ __('website.hr.employees.account_hint') }}</p>
+            <div class="tf-field">
+                <label for="user_id">{{ __('website.hr.employees.existing_account') }}</label>
+                <select id="user_id" name="user_id" class="tf-select-search">
+                    <option value="">{{ __('website.common.none') }}</option>
+                    @foreach ($users as $user)
+                        <option value="{{ $user->id }}" @selected((string) old('user_id') === (string) $user->id)>
+                            {{ $user->name }} — {{ $user->email }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('user_id')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+            </div>
+            <div class="tf-field-row">
+                <div class="tf-field">
+                    <label for="password">{{ __('website.auth.password') }}</label>
+                    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password">
+                    @error('password')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="tf-field">
+                    <label for="password_confirmation">{{ __('website.auth.password_confirmation') }}</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+                    @error('password_confirmation')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+        @endif
+    </div>
+@endif
+
 <div class="tf-panel">
     <h3 class="tf-sp-section-title">{{ __('website.hr.employees.section.employment') }}</h3>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="user_id">{{ __('website.fields.user_account') }}</label>
-            <select id="user_id" name="user_id">
-                <option value="">{{ __('website.common.none') }}</option>
-                @foreach ($users as $user)
-                    <option value="{{ $user->id }}" @selected((string) old('user_id', $employee->user_id) === (string) $user->id)>
-                        {{ $user->name }}
-                    </option>
-                @endforeach
-            </select>
-            @error('user_id')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="tf-field">
             <label for="department_id">{{ __('website.fields.department') }}</label>
-            <select id="department_id" name="department_id">
+            <select id="department_id" name="department_id" class="tf-select-search">
                 <option value="">{{ __('website.common.none') }}</option>
                 @foreach ($departments as $department)
                     <option value="{{ $department->id }}" @selected((string) old('department_id', $employee->department_id) === (string) $department->id)>

@@ -367,4 +367,11 @@ return [
   'profile.password_hint' => 'اتركها فارغة إن لم ترد تغيير كلمة المرور.',
   'auth.password_confirmation' => 'تأكيد كلمة المرور',
   'profile.updated' => 'تم تحديث الملف الشخصي',
+
+  //employee accounts and submissions
+  'hr.employees.account_hint' => 'لإنشاء حساب دخول، أدخل كلمة المرور وتأكيدها. سيستخدم الموظف البريد أعلاه لتسجيل الدخول. أو اختر حساباً موجوداً غير مرتبط بموظف. عند التعديل يمكن ترك الخيارين فارغين.',
+  'hr.employees.existing_account' => 'حساب موجود',
+  'hr.employees.account_conflict' => 'البريد الإلكتروني أو حساب الدخول مستخدم مسبقاً.',
+  'actions.saving' => 'جاري الحفظ...',
+  'common.submission_in_progress' => 'تم إرسال هذا الطلب مسبقاً. يرجى الانتظار قبل المحاولة مرة أخرى.',
 ];

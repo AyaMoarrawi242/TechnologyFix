@@ -25,7 +25,7 @@
         <div class="tf-main">
             @include('partials.user-topbar')
 
-            <main class="tf-content">
+            <main class="tf-content" data-saving-label="{{ __('website.actions.saving') }}">
                 @if (session('success'))
                     <div class="tf-alert tf-alert--success">{{ session('success') }}</div>
                 @endif
