@@ -30,9 +30,9 @@
                 <thead>
                     <tr>
                         <th>{{ __('website.fields.name') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'المدير' : 'Manager') }}</th>
+                        <th>{{ __('website.fields.manager') }}</th>
                         <th>{{ __('website.fields.status') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الوصف' : 'Description') }}</th>
+                        <th>{{ __('website.fields.description') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>
                 </thead>

@@ -4,8 +4,8 @@
     $routePrefix = $isAdmin ? 'admin.' : 'user.';
 @endphp
 @extends($layout)
-@section('title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل طلب الإجازة' : 'Leave request details'))
-@section('page-title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل طلب الإجازة' : 'Leave request details'))
+@section('title', __('website.hr.leave-requests.show_title'))
+@section('page-title', __('website.hr.leave-requests.show_title'))
 @section('content')
     <div class="tf-page-head">
         <div>
@@ -32,23 +32,23 @@
     <div class="tf-panel">
         <dl class="tf-show-grid">
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</dt>
+                <dt>{{ __('website.fields.employee') }}</dt>
                 <dd>{{ $leaveRequest->employee?->name ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }}</dt>
-                <dd>{{ match ($leaveRequest->type) { 'annual' => (Multira::getCurrentLocale() === 'ar' ? 'سنوية' : 'Annual'), 'sick' => (Multira::getCurrentLocale() === 'ar' ? 'مرضية' : 'Sick'), 'unpaid' => (Multira::getCurrentLocale() === 'ar' ? 'غير مدفوعة' : 'Unpaid'), 'emergency' => (Multira::getCurrentLocale() === 'ar' ? 'طارئة' : 'Emergency'), default => $leaveRequest->type ?: '—' } }}</dd>
+                <dt>{{ __('website.fields.type') }}</dt>
+                <dd>{{ match ($leaveRequest->type) { 'annual' => __('website.hr.leave-requests.type.annual'), 'sick' => __('website.hr.leave-requests.type.sick'), 'unpaid' => __('website.hr.leave-requests.type.unpaid'), 'emergency' => __('website.hr.leave-requests.type.emergency'), default => $leaveRequest->type ?: '—' } }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ البداية' : 'Start date') }}</dt>
+                <dt>{{ __('website.fields.start_date') }}</dt>
                 <dd>{{ $leaveRequest->start_date?->format('Y-m-d') ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ النهاية' : 'End date') }}</dt>
+                <dt>{{ __('website.fields.end_date') }}</dt>
                 <dd>{{ $leaveRequest->end_date?->format('Y-m-d') ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'عدد الأيام' : 'Days') }}</dt>
+                <dt>{{ __('website.fields.days') }}</dt>
                 <dd>{{ $leaveRequest->days ?? '—' }}</dd>
             </div>
             <div>
@@ -56,15 +56,15 @@
                 <dd>{{ __('website.status.' . $leaveRequest->status) }}</dd>
             </div>
             <div style="grid-column:1/-1">
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'السبب' : 'Reason') }}</dt>
+                <dt>{{ __('website.fields.reason') }}</dt>
                 <dd style="white-space:pre-wrap">{{ $leaveRequest->reason ?: '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ المراجعة' : 'Reviewed at') }}</dt>
+                <dt>{{ __('website.fields.reviewed_at') }}</dt>
                 <dd>{{ $leaveRequest->reviewed_at ? \Illuminate\Support\Carbon::parse($leaveRequest->reviewed_at)->format('Y-m-d H:i') : '—' }}</dd>
             </div>
             <div style="grid-column:1/-1">
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'ملاحظات المراجعة' : 'Review notes') }}</dt>
+                <dt>{{ __('website.fields.review_notes') }}</dt>
                 <dd style="white-space:pre-wrap">{{ $leaveRequest->review_notes ?: '—' }}</dd>
             </div>
         </dl>

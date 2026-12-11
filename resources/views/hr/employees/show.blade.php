@@ -4,8 +4,8 @@
     $routePrefix = $isAdmin ? 'admin.' : 'user.';
 @endphp
 @extends($layout)
-@section('title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل الموظف' : 'Employee details'))
-@section('page-title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل الموظف' : 'Employee details'))
+@section('title', __('website.hr.employees.show_title'))
+@section('page-title', __('website.hr.employees.show_title'))
 @section('content')
     <div class="tf-page-head">
         <div>
@@ -44,36 +44,36 @@
                 <dd>{{ $employee->phone ?: '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Address') }}</dt>
+                <dt>{{ __('website.fields.address') }}</dt>
                 <dd>{{ $employee->address ?: '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'حساب المستخدم' : 'User account') }}</dt>
+                <dt>{{ __('website.fields.user_account') }}</dt>
                 <dd>{{ $employee->user?->name ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'القسم' : 'Department') }}</dt>
+                <dt>{{ __('website.fields.department') }}</dt>
                 <dd>{{ $employee->department?->name ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'المسمى الوظيفي' : 'Job title') }}</dt>
+                <dt>{{ __('website.fields.job_title') }}</dt>
                 <dd>{{ $employee->job_title ?: '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'مدير' : 'Is manager') }}</dt>
-                <dd>{{ $employee->is_manager ? (Multira::getCurrentLocale() === 'ar' ? 'نعم' : 'Yes') : (Multira::getCurrentLocale() === 'ar' ? 'لا' : 'No') }}</dd>
+                <dt>{{ __('website.fields.is_manager') }}</dt>
+                <dd>{{ $employee->is_manager ? __('website.common.yes') : __('website.common.no') }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ التوظيف' : 'Hire date') }}</dt>
+                <dt>{{ __('website.fields.hire_date') }}</dt>
                 <dd>{{ $employee->hire_date?->format('Y-m-d') ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'الراتب' : 'Salary') }}</dt>
+                <dt>{{ __('website.fields.salary') }}</dt>
                 <dd>{{ $employee->salary !== null ? number_format((float) $employee->salary, 2) : '—' }}</dd>
             </div>
             <div>
                 <dt>{{ __('website.fields.status') }}</dt>
-                <dd>{{ match ($employee->status) { 'active' => __('website.status.active'), 'inactive' => __('website.status.inactive'), 'on_leave' => (Multira::getCurrentLocale() === 'ar' ? 'في إجازة' : 'On leave'), 'terminated' => (Multira::getCurrentLocale() === 'ar' ? 'منتهي الخدمة' : 'Terminated'), default => $employee->status ?: '—' } }}</dd>
+                <dd>{{ match ($employee->status) { 'active' => __('website.status.active'), 'inactive' => __('website.status.inactive'), 'on_leave' => __('website.status.on_leave'), 'terminated' => __('website.status.terminated'), default => $employee->status ?: '—' } }}</dd>
             </div>
             <div style="grid-column:1/-1">
                 <dt>{{ __('website.fields.notes') }}</dt>
