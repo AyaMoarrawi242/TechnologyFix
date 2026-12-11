@@ -4,15 +4,15 @@
     $routePrefix = $isAdmin ? 'admin.' : 'user.';
 @endphp
 @extends($layout)
-@section('title', (Multira::getCurrentLocale() === 'ar' ? 'تعديل كشف الراتب' : 'Edit payroll'))
-@section('page-title', (Multira::getCurrentLocale() === 'ar' ? 'تعديل كشف الراتب' : 'Edit payroll'))
+@section('title', __('website.hr.payrolls.edit_title'))
+@section('page-title', __('website.hr.payrolls.edit_title'))
 
 @section('content')
     <div class="tf-page-head">
         <div>
-            <h2 style="margin:0;font-size:1.15rem">{{ (Multira::getCurrentLocale() === 'ar' ? 'تعديل كشف الراتب' : 'Edit payroll') }}</h2>
+            <h2 style="margin:0;font-size:1.15rem">{{ __('website.hr.payrolls.edit_title') }}</h2>
             <p style="margin:0.35rem 0 0;color:var(--tf-muted);font-size:0.9rem">
-                {{ (Multira::getCurrentLocale() === 'ar' ? 'حدّث بيانات كشف الراتب.' : 'Update payroll information.') }}
+                {{ __('website.hr.payrolls.edit_subtitle') }}
             </p>
         </div>
         <a href="{{ route($routePrefix . 'hr.payrolls.index') }}" class="tf-btn tf-btn--ghost">

@@ -29,12 +29,12 @@
             <table class="tf-table">
                 <thead>
                     <tr>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الفترة' : 'Period') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'الراتب الأساسي' : 'Base salary') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'إجمالي المكافآت' : 'Total bonuses') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'إجمالي الخصومات' : 'Total deductions') }}</th>
-                        <th>{{ (Multira::getCurrentLocale() === 'ar' ? 'صافي الراتب' : 'Net salary') }}</th>
+                        <th>{{ __('website.fields.employee') }}</th>
+                        <th>{{ __('website.fields.period') }}</th>
+                        <th>{{ __('website.fields.base_salary') }}</th>
+                        <th>{{ __('website.fields.bonuses_total') }}</th>
+                        <th>{{ __('website.fields.deducations_total') }}</th>
+                        <th>{{ __('website.fields.net_salary') }}</th>
                         <th>{{ __('website.fields.status') }}</th>
                         <th>{{ __('website.common.actions') }}</th>
                     </tr>

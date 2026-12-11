@@ -4,8 +4,8 @@
     $routePrefix = $isAdmin ? 'admin.' : 'user.';
 @endphp
 @extends($layout)
-@section('title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل كشف الراتب' : 'Payroll details'))
-@section('page-title', (Multira::getCurrentLocale() === 'ar' ? 'تفاصيل كشف الراتب' : 'Payroll details'))
+@section('title', __('website.hr.payrolls.show_title'))
+@section('page-title', __('website.hr.payrolls.show_title'))
 @section('content')
     <div class="tf-page-head">
         <div>
@@ -32,27 +32,27 @@
     <div class="tf-panel">
         <dl class="tf-show-grid">
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }}</dt>
+                <dt>{{ __('website.fields.employee') }}</dt>
                 <dd>{{ $payroll->employee?->name ?? '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'الفترة' : 'Period') }}</dt>
+                <dt>{{ __('website.fields.period') }}</dt>
                 <dd>{{ $payroll->period() }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'الراتب الأساسي' : 'Base salary') }}</dt>
+                <dt>{{ __('website.fields.base_salary') }}</dt>
                 <dd>{{ $payroll->base_salary !== null ? number_format((float) $payroll->base_salary, 2) : '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'إجمالي المكافآت' : 'Total bonuses') }}</dt>
+                <dt>{{ __('website.fields.bonuses_total') }}</dt>
                 <dd>{{ $payroll->bonuses_total !== null ? number_format((float) $payroll->bonuses_total, 2) : '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'إجمالي الخصومات' : 'Total deductions') }}</dt>
+                <dt>{{ __('website.fields.deducations_total') }}</dt>
                 <dd>{{ $payroll->deducations_total !== null ? number_format((float) $payroll->deducations_total, 2) : '—' }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'صافي الراتب' : 'Net salary') }}</dt>
+                <dt>{{ __('website.fields.net_salary') }}</dt>
                 <dd>{{ $payroll->net_salary !== null ? number_format((float) $payroll->net_salary, 2) : '—' }}</dd>
             </div>
             <div>
@@ -60,7 +60,7 @@
                 <dd>{{ __('website.status.' . $payroll->status) }}</dd>
             </div>
             <div>
-                <dt>{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ الدفع' : 'Paid at') }}</dt>
+                <dt>{{ __('website.fields.paid_at') }}</dt>
                 <dd>{{ $payroll->paid_at ? \Illuminate\Support\Carbon::parse($payroll->paid_at)->format('Y-m-d H:i') : '—' }}</dd>
             </div>
             <div style="grid-column:1/-1">

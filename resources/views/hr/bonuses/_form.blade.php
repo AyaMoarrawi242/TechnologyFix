@@ -1,7 +1,7 @@
 <div class="tf-panel">
-    <h3 class="tf-sp-section-title">{{ (Multira::getCurrentLocale() === 'ar' ? 'بيانات المكافأة' : 'Bonus information') }}</h3>
+    <h3 class="tf-sp-section-title">{{ __('website.hr.bonuses.section.basic') }}</h3>
     <div class="tf-field">
-        <label for="employee_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }} *</label>
+        <label for="employee_id">{{ __('website.fields.employee') }} *</label>
         <select id="employee_id" name="employee_id" required>
             <option value="">—</option>
             @foreach ($employees as $employee)
@@ -16,7 +16,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="title">{{ (Multira::getCurrentLocale() === 'ar' ? 'العنوان' : 'Title') }} *</label>
+            <label for="title">{{ __('website.fields.title') }} *</label>
             <input id="title" name="title" type="text" maxlength="255" required
                 value="{{ old('title', $bonus->title) }}">
             @error('title')
@@ -24,22 +24,22 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="type">{{ (Multira::getCurrentLocale() === 'ar' ? 'النوع' : 'Type') }} *</label>
+            <label for="type">{{ __('website.fields.type') }} *</label>
             <select id="type" name="type" required>
                 <option value="performance" @selected(old('type', $bonus->type ?? 'other') === 'performance')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'الأداء' : 'Performance') }}
+                    {{ __('website.hr.bonuses.type.performance') }}
                 </option>
                 <option value="overtime" @selected(old('type', $bonus->type ?? 'other') === 'overtime')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'عمل إضافي' : 'Overtime') }}
+                    {{ __('website.hr.bonuses.type.overtime') }}
                 </option>
                 <option value="holiday" @selected(old('type', $bonus->type ?? 'other') === 'holiday')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'عطلة' : 'Holiday') }}
+                    {{ __('website.hr.bonuses.type.holiday') }}
                 </option>
                 <option value="commission" @selected(old('type', $bonus->type ?? 'other') === 'commission')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'عمولة' : 'Commission') }}
+                    {{ __('website.hr.bonuses.type.commission') }}
                 </option>
                 <option value="other" @selected(old('type', $bonus->type ?? 'other') === 'other')>
-                    {{ (Multira::getCurrentLocale() === 'ar' ? 'أخرى' : 'Other') }}
+                    {{ __('website.hr.bonuses.type.other') }}
                 </option>
             </select>
             @error('type')
@@ -49,7 +49,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="amount">{{ (Multira::getCurrentLocale() === 'ar' ? 'المبلغ' : 'Amount') }} *</label>
+            <label for="amount">{{ __('website.fields.amount') }} *</label>
             <input id="amount" name="amount" type="number" min="0" step="0.01" required
                 value="{{ old('amount', $bonus->amount) }}">
             @error('amount')
@@ -57,7 +57,7 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="date">{{ (Multira::getCurrentLocale() === 'ar' ? 'التاريخ' : 'Date') }} *</label>
+            <label for="date">{{ __('website.fields.date') }} *</label>
             <input id="date" name="date" type="date" required
                 value="{{ old('date', $bonus->date?->format('Y-m-d')) }}">
             @error('date')

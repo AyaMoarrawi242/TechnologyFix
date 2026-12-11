@@ -1,7 +1,7 @@
 <div class="tf-panel">
-    <h3 class="tf-sp-section-title">{{ (Multira::getCurrentLocale() === 'ar' ? 'بيانات الراتب' : 'Payroll information') }}</h3>
+    <h3 class="tf-sp-section-title">{{ __('website.hr.payrolls.section.payroll') }}</h3>
     <div class="tf-field">
-        <label for="employee_id">{{ (Multira::getCurrentLocale() === 'ar' ? 'الموظف' : 'Employee') }} *</label>
+        <label for="employee_id">{{ __('website.fields.employee') }} *</label>
         <select id="employee_id" name="employee_id" required>
             <option value="">—</option>
             @foreach ($employees as $employee)
@@ -16,7 +16,7 @@
     </div>
     <div class="tf-field-row">
         <div class="tf-field">
-            <label for="year">{{ (Multira::getCurrentLocale() === 'ar' ? 'السنة' : 'Year') }} *</label>
+            <label for="year">{{ __('website.fields.year') }} *</label>
             <input id="year" name="year" type="number" min="2000" max="2100" step="1" required
                 value="{{ old('year', $payroll->year) }}">
             @error('year')
@@ -24,7 +24,7 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="month">{{ (Multira::getCurrentLocale() === 'ar' ? 'الشهر' : 'Month') }} *</label>
+            <label for="month">{{ __('website.fields.month') }} *</label>
             <input id="month" name="month" type="number" min="1" max="12" step="1" required
                 value="{{ old('month', $payroll->month) }}">
             @error('month')
@@ -48,7 +48,7 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="paid_at">{{ (Multira::getCurrentLocale() === 'ar' ? 'تاريخ الدفع' : 'Paid at') }}</label>
+            <label for="paid_at">{{ __('website.fields.paid_at') }}</label>
             <input id="paid_at" name="paid_at" type="datetime-local"
                 value="{{ old('paid_at', ($payroll->paid_at ? \Illuminate\Support\Carbon::parse($payroll->paid_at)->format('Y-m-d\TH:i') : '')) }}">
             @error('paid_at')
