@@ -28,6 +28,12 @@ class DatabaseSeeder extends Seeder
             CustomerSeeder::class,
             DeviceSeeder::class,
             RepairOrderSeeder::class,
+            HrDepartmentSeeder::class,
+            HrEmployeeSeeder::class,
+            HrLeaveRequestSeeder::class,
+            HrBonusSeeder::class,
+            HrDeducationSeeder::class,
+            HrPayrollSeeder::class,
         ]);
     }
 }

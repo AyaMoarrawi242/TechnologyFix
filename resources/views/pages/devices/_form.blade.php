@@ -9,7 +9,7 @@
             <option value="">—</option>
             @foreach ($customers as $customer)
                 <option value="{{ $customer->id }}" @selected((string) old('customer_id', $d->customer_id) === (string) $customer->id)>
-                    {{ $customer->name }}
+                    {{ $customer->getTranslation('name') }}
                 </option>
             @endforeach
         </select>

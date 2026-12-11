@@ -36,7 +36,7 @@ class RepairOrder extends Model
 
             $order->repairStatusLogs()->create([
                 'status' => $order->status ?: 'received',
-                'note' => 'تم إستلام الطلب',
+                'note' => __('website.repair-orders.received_note'),
                 'changed_by_user_id' => Auth::check() ? Auth::id() : null,
             ]);
         });

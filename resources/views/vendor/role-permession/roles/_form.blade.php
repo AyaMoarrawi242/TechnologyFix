@@ -4,13 +4,14 @@
 
 <div class="rp-field">
     <label for="name">Role name</label>
-    <input id="name" type="text" name="name" value="{{ old('name', $role->name ?? '') }}" required maxlength="255" placeholder="e.g. Editor">
+    <input id="name" type="text" name="name" value="{{ old('name', $role->name ?? '') }}" required maxlength="255"
+        placeholder="e.g. Editor">
 </div>
 
 <div class="rp-field">
-    <label>Abilities</label>
+    <label>{{ __('website.roles.ui.abilities') }}</label>
     <p style="margin:0 0 12px;color:var(--rp-muted);font-size:0.92rem;">
-        Choose <strong>Allow</strong>, <strong>Deny</strong>, or leave as <strong>Inherit</strong> (not stored).
+        {{ __('website.roles.ui.abilities_help') }}
     </p>
 
     @foreach ($grouped as $group => $abilities)
@@ -22,20 +23,23 @@
                 @endphp
                 <div class="rp-ability">
                     <div>
-                        <strong>{{ $label }}</strong>
+                        <strong>{{ __('website.abilities.' . $code) }}</strong>
                         <span class="rp-ability-code">{{ $code }}</span>
                     </div>
                     <label class="rp-choice">
-                        <input type="radio" name="abilities[{{ $code }}]" value="allow" @checked($current === 'allow')>
-                        Allow
+                        <input type="radio" name="abilities[{{ $code }}]" value="allow"
+                            @checked($current === 'allow')>
+                        {{ __('website.roles.ui.allow') }}
                     </label>
                     <label class="rp-choice">
-                        <input type="radio" name="abilities[{{ $code }}]" value="deny" @checked($current === 'deny')>
-                        Deny
+                        <input type="radio" name="abilities[{{ $code }}]" value="deny"
+                            @checked($current === 'deny')>
+                        {{ __('website.roles.ui.deny') }}
                     </label>
                     <label class="rp-choice">
-                        <input type="radio" name="abilities[{{ $code }}]" value="inherit" @checked($current === 'inherit')>
-                        Inherit
+                        <input type="radio" name="abilities[{{ $code }}]" value="inherit"
+                            @checked($current === 'inherit')>
+                        {{ __('website.roles.ui.inherit') }}
                     </label>
                 </div>
             @endforeach
@@ -44,7 +48,7 @@
 
     @if (empty($grouped))
         <div class="rp-empty">
-            No abilities in <code>config/role-permession.php</code>. Add your catalog there first.
+            {{ __('website.roles.ui.no_abilities') }}
         </div>
     @endif
 </div>

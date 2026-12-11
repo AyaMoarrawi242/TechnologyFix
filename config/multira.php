@@ -147,7 +147,14 @@ return [
 
     'groups' => [
         'devices' => \App\Models\Device::class,
-        'customers'=>\App\Models\Customer::class ,
+        'customers' => \App\Models\Customer::class,
+        'repair-orders' => \App\Models\RepairOrder::class,
+        'hr-departments' => \App\Models\HrDepartment::class,
+        'hr-employees' => \App\Models\HrEmployee::class,
+        'hr-bonuses' => \App\Models\HrBonus::class,
+        'hr-deducations' => \App\Models\HrDeducation::class,
+        'hr-leave-requests' => \App\Models\HrLeaveRequest::class,
+        'hr-payrolls' => \App\Models\HrPayroll::class,
     ],
 
     /*

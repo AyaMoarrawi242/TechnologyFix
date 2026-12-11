@@ -34,6 +34,10 @@ Route::middleware(['auth:web'])
         //طلبات التصليح 
         Route::middleware('canAbility:repair-orders.view')->group(function () {
             Route::resource('repair-orders', RepairOrderController::class);
+            Route::post('repair-orders/{repairOrder}/parts', [RepairOrderController::class, 'storePart'])
+                ->name('repair-orders.parts.store');
+            Route::delete('repair-orders/{repairOrder}/parts/{usage}', [RepairOrderController::class, 'destroyPart'])
+                ->name('repair-orders.parts.destroy');
         });
         //قطع التبديل
         Route::middleware('canAbility:spare-parts.view')->group(function () {

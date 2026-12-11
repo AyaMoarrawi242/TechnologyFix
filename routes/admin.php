@@ -27,6 +27,10 @@ Route::middleware(['auth:admin'])
         Route::resource('customers', CustomerController::class);
         Route::resource('devices', DeviceController::class);
         Route::resource('repair-orders', RepairOrderController::class);
+        Route::post('repair-orders/{repairOrder}/parts', [RepairOrderController::class, 'storePart'])
+            ->name('repair-orders.parts.store');
+        Route::delete('repair-orders/{repairOrder}/parts/{usage}', [RepairOrderController::class, 'destroyPart'])
+            ->name('repair-orders.parts.destroy');
         Route::resource('spare-parts', SparePartController::class);
         Route::resource('invoices', InvoiceController::class);
         Route::resource('categories', CategoryController::class);

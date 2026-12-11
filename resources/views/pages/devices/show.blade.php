@@ -91,7 +91,7 @@
                         @foreach ($orders as $order)
                             <tr>
                                 <td>{{ $order->operation_number ?? $order->id }}</td>
-                                <td>{{ $order->status }}</td>
+                                <td>{{ __('website.status.' . $order->status) }}</td>
                                 <td>
                                     <a href="{{ route($routePrefix . 'repair-orders.show', $order) }}"
                                         class="tf-btn tf-btn--ghost">{{ __('website.actions.show') }}</a>

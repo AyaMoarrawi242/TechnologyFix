@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\RepairOrder;
 use App\Models\Device;
 use App\Models\HrEmployee;
+use App\Models\SparePart;
+use App\Models\RepairPartUsage;
 
 class RepairOrderController extends Controller
 {
@@ -33,8 +35,15 @@ class RepairOrderController extends Controller
 
     public function show(RepairOrder $repairOrder)
     {
-        $repairOrder->load(['device.customer', 'employee', 'repairStatusLogs', 'repairPartUsages.sparePart', 'invoice']);
-        return view('pages.repair-orders.show', compact('repairOrder'));
+        $repairOrder->load([
+            'device.customer',
+            'employee',
+            'repairStatusLogs',
+            'repairPartUsages.sparePart',
+            'invoice',
+        ]);
+        $spareParts  = SparePart::orderBy('name')->get();
+        return view('pages.repair-orders.show', compact(['repairOrder', 'spareParts']));
     }
     public function edit(RepairOrder $repairOrder)
     {
@@ -80,5 +89,33 @@ class RepairOrderController extends Controller
             'received_at'          => 'nullable|date',
             'delivered_at'         => 'nullable|date',
         ]);
+    }
+    public function storePart(Request $request, RepairOrder $repairOrder)
+    {
+        $data = $request->validate([
+            'spare_part_id' => 'required|exists:spare_parts,id',
+            'quantity_used' => 'required|integer|min:1',
+            'unit_price' => 'nullable|numeric|min:0',
+        ]);
+        $part = SparePart::findOrFail($data['spar_part_id']);
+        if ($part->quantity < $data['quantity_used']) {
+            return back()->withError([
+                'quantity_used' => __('website.repair-orders.insufficient_stock'),
+            ])->withInput();
+        }
+        $repairOrder->repairPartUsage()->create([
+            'spare_part_id' => $part->id,
+            'quantity_used' => $data['quantity_used'],
+            'unit_price' => $data['unit_price'] ?? $part->unit_cost ?? 0,
+        ]);
+        return back()->with('success', __('website.repair-orders.part_added'));
+    }
+
+    public function destroyPart(RepairOrder $repairOrder, RepairPartUsage $usage)
+    {
+        abort_unless($usage->repair_order_id === $repairOrder->id, 404);
+        $usage->sparePart?->increment('quantity', $usage->quantity_used);
+        $usage->delete();
+        return back()->with('success', __('website.repair_orders.part_removed'));
     }
 }

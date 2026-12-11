@@ -132,7 +132,8 @@ return [
     'ui' => [
         'enabled' => true,
         'prefix' => 'admin/roles',
-        'middleware' => ['web', 'auth'],
+        // Admin panel manages roles; staff login uses web + HasRoles abilities.
+        'middleware' => ['web', 'auth:admin'],
         'route_name_prefix' => 'role-permession.',
     ],
 

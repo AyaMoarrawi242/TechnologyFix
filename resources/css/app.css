@@ -501,7 +501,7 @@
     color: var(--tf-muted);
     font-size: 0.9rem;
 }
-.tf-field input,
+.tf-field input:not([type="checkbox"]):not([type="radio"]),
 .tf-field textarea,
 .tf-field select {
     width: 100%;
@@ -512,6 +512,26 @@
     background: var(--tf-surface-2);
     color: var(--tf-text);
     font: inherit;
+}
+.tf-field input[type="checkbox"],
+.tf-field input[type="radio"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--tf-accent, #2ecc71);
+    cursor: pointer;
+}
+.tf-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    color: var(--tf-text);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 0;
 }
 .tf-field .error {
     color: #ff7b72;
