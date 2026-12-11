@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Models\Customer;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Database\UniqueConstraintViolationException;
 
 class DeviceController extends Controller
 {
@@ -21,7 +24,13 @@ class DeviceController extends Controller
     }
     public function store(Request $request)
     {
-        Device::create($this->validated($request));
+        try {
+            Device::create($this->validated($request));
+        } catch (UniqueConstraintViolationException $exception) {
+            throw ValidationException::withMessages([
+                'serial_or_imei' => __('validation.unique', ['attribute' => __('website.fields.serial_or_imei')]),
+            ]);
+        }
         return redirect()->route(
             auth('admin')->check() ? 'admin.devices.index' : 'user.devices.index'
         )->with('success', __('website.devices.created'));
@@ -41,7 +50,13 @@ class DeviceController extends Controller
 
     public function update(Request $request, Device $device)
     {
-        $device->update($this->validated($request));
+        try {
+            $device->update($this->validated($request));
+        } catch (UniqueConstraintViolationException $exception) {
+            throw ValidationException::withMessages([
+                'serial_or_imei' => __('validation.unique', ['attribute' => __('website.fields.serial_or_imei')]),
+            ]);
+        }
         return redirect()->route(
             auth('admin')->check() ? 'admin.devices.index' : 'user.devices.index'
         )->with('success', __('website.devices.updated'));
@@ -61,7 +76,7 @@ class DeviceController extends Controller
             'device_type'    => 'required|in:laptop,phone,other',
             'brand'          => 'required|string|max:255',
             'model'          => 'required|string|max:255',
-            'serial_or_imei' => 'nullable|string|max:255',
+            'serial_or_imei' => ['nullable', 'string', 'max:255', Rule::unique('devices', 'serial_or_imei')->ignore($request->route('device')?->id)],
             'notes'          => 'nullable|string',
         ]);
     }

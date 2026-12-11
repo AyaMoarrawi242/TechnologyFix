@@ -1782,3 +1782,59 @@
     border-color: var(--tf-danger);
     color: #ffb4af;
 }
+
+/* تحسين عرض النماذج والتفاصيل على الشاشات الصغيرة */
+@media (max-width: 560px) {
+    .tf-content {
+        min-width: 0;
+        padding: 0.75rem;
+    }
+
+    .tf-panel {
+        min-width: 0;
+        padding: 0.85rem;
+    }
+
+    .tf-field-row,
+    .tf-show-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tf-field,
+    .tf-table-wrap,
+    .tf-show-grid > div,
+    .tf-page-head > div {
+        min-width: 0;
+    }
+
+    .tf-show-grid dd,
+    .tf-page-head h2,
+    .tf-field .error {
+        overflow-wrap: anywhere;
+    }
+
+    .tf-topbar,
+    .tf-topbar__right {
+        gap: 0.5rem;
+    }
+
+    .tf-topbar__title {
+        min-width: 0;
+    }
+
+    .tf-form-actions .tf-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        white-space: normal;
+    }
+
+    .tf-page-head .tf-btn {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.tf-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
