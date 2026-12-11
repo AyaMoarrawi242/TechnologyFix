@@ -106,7 +106,7 @@ class RepairOrderController extends Controller
         $repairOrder->repairPartUsages()->create([
             'spare_part_id' => $part->id,
             'quantity_used' => $data['quantity_used'],
-            'unit_price' => $data['unit_price'] ?? $part->unit_cost ?? 0,
+            'unit_price' => $data['unit_price'] ?? $part->selling_price ?? 0,
         ]);
         return back()->with('success', __('website.repair-orders.part_added'));
     }

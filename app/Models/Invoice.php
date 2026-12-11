@@ -27,6 +27,21 @@ class Invoice extends Model
     }
     protected static function booted(): void
     {
+        static::creating(function (Invoice $invoice) {
+            if (blank($invoice->invoice_number)) {
+                // Temporary unique value until id exists (same pattern as repair orders).
+                $invoice->invoice_number = 'TMP-'.uniqid('', true);
+            }
+        });
+
+        static::created(function (Invoice $invoice) {
+            if (str_starts_with((string) $invoice->invoice_number, 'TMP-')) {
+                $invoice->updateQuietly([
+                    'invoice_number' => 'INV-'.str_pad((string) $invoice->id, 4, '0', STR_PAD_LEFT),
+                ]);
+            }
+        });
+
         static::saving(function (Invoice $invoice) {
             $invoice->total_amount =
                 (float) ($invoice->labor_cost ?? 0) +

@@ -1,22 +1,33 @@
 @php
     $i = $invoice;
+    $partsCostsByOrder = $partsCostsByOrder ?? [];
+    $selectedOrderId = (string) old('repair_order_id', $i->repair_order_id);
+    $autoPartsCost = old('parts_cost');
+    if ($autoPartsCost === null) {
+        $autoPartsCost = $selectedOrderId !== '' && array_key_exists((int) $selectedOrderId, $partsCostsByOrder)
+            ? $partsCostsByOrder[(int) $selectedOrderId]
+            : ($i->parts_cost ?? 0);
+    }
 @endphp
 
 <div class="tf-panel">
     <h3 class="tf-sp-section-title">{{ __('website.invoices.section.basic') }}</h3>
-    <div class="tf-field">
-        <label for="invoice_number">{{ __('website.fields.invoice_number') }} *</label>
-        <input id="invoice_number" name="invoice_number" type="text" value="{{ old('invoice_number', $i->invoice_number) }}" required maxlength="255">
-        @error('invoice_number')
-            <div class="error">{{ $message }}</div>
-        @enderror
-    </div>
+    @if ($i->exists && filled($i->invoice_number))
+        <div class="tf-field">
+            <label>{{ __('website.fields.invoice_number') }}</label>
+            <input type="text" value="{{ $i->invoice_number }}" readonly style="opacity:0.85;cursor:not-allowed">
+            <p style="margin:0.35rem 0 0;color:var(--tf-muted);font-size:0.85rem">
+                {{ __('website.invoices.number_hint') }}
+            </p>
+        </div>
+    @endif
     <div class="tf-field">
         <label for="repair_order_id">{{ __('website.fields.repair_order') }} *</label>
-        <select id="repair_order_id" name="repair_order_id" class="tf-select-search" required>
+        <select id="repair_order_id" name="repair_order_id" class="tf-select-search" required
+            data-parts-costs='@json($partsCostsByOrder)'>
             <option value="">—</option>
             @foreach ($repairOrders as $repairOrder)
-                <option value="{{ $repairOrder->id }}" @selected((string) old('repair_order_id', $i->repair_order_id) === (string) $repairOrder->id)>
+                <option value="{{ $repairOrder->id }}" @selected($selectedOrderId === (string) $repairOrder->id)>
                     {{ $repairOrder->operation_number ?? $repairOrder->id }}
                 </option>
             @endforeach
@@ -38,8 +49,12 @@
             @enderror
         </div>
         <div class="tf-field">
-            <label for="parts_cost">{{ __('website.fields.parts_cost') }} *</label>
-            <input id="parts_cost" name="parts_cost" type="number" value="{{ old('parts_cost', $i->parts_cost ?? 0) }}" required min="0" step="0.01">
+            <label for="parts_cost">{{ __('website.fields.parts_cost') }}</label>
+            <input id="parts_cost" type="number" value="{{ $autoPartsCost }}" min="0" step="0.01" readonly
+                style="opacity:0.85;cursor:not-allowed">
+            <p style="margin:0.35rem 0 0;color:var(--tf-muted);font-size:0.85rem">
+                {{ __('website.invoices.parts_cost_hint') }}
+            </p>
             @error('parts_cost')
                 <div class="error">{{ $message }}</div>
             @enderror
@@ -101,3 +116,28 @@
         @enderror
     </div>
 </div>
+
+<script>
+    (function () {
+        const orderSelect = document.getElementById('repair_order_id');
+        const partsCost = document.getElementById('parts_cost');
+        if (!orderSelect || !partsCost) return;
+
+        let costs = {};
+        try {
+            costs = JSON.parse(orderSelect.dataset.partsCosts || '{}');
+        } catch (e) {
+            costs = {};
+        }
+
+        const syncPartsCost = () => {
+            const id = orderSelect.value;
+            const value = id && Object.prototype.hasOwnProperty.call(costs, id)
+                ? costs[id]
+                : (id && Object.prototype.hasOwnProperty.call(costs, Number(id)) ? costs[Number(id)] : 0);
+            partsCost.value = Number(value || 0).toFixed(2);
+        };
+
+        orderSelect.addEventListener('change', syncPartsCost);
+    })();
+</script>

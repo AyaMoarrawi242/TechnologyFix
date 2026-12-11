@@ -146,7 +146,7 @@
                         <tr>
                             <th>{{ __('website.fields.name') }}</th>
                             <th>{{ __('website.fields.quantity') }}</th>
-                            <th>{{ __('website.fields.unit_cost') }}</th>
+                            <th>{{ __('website.fields.selling_price') }}</th>
                             <th>{{ __('website.common.actions') }}</th>
                         </tr>
                     </thead>
@@ -162,7 +162,7 @@
                                         onsubmit="return confirm(@json(__('website.common.confirm_delete')))">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="aubmit"
+                                        <button type="submit"
                                             class="tf-btn tf-btn--danger">{{ __('website.actions.delete') }}</button>
                                     </form>
                                 </td>
@@ -186,7 +186,9 @@
                     <select id="spare_part_id" name="spare_part_id" class="tf-select-search" required>
                         <option value="">—</option>
                         @foreach ($spareParts as $part)
-                            <option value="{{ $part->id }}" @selected((string) old('spare_part_id') === (string) $part->id)>
+                            <option value="{{ $part->id }}"
+                                data-selling-price="{{ $part->selling_price }}"
+                                @selected((string) old('spare_part_id') === (string) $part->id)>
                                 {{ $part->name }} ({{ $part->quantity }})
                             </option>
                         @endforeach
@@ -204,9 +206,9 @@
                     @enderror
                 </div>
                 <div class="tf-field">
-                    <label for="unit_price">{{ __('website.fields.unit_cost') }}</label>
+                    <label for="unit_price">{{ __('website.fields.selling_price') }}</label>
                     <input id="unit_price" name="unit_price" type="number" min="0" step="0.01"
-                        value="{{ old('unit_price') }}">
+                        value="{{ old('unit_price') }}" placeholder="{{ __('website.fields.selling_price') }}">
                 </div>
             </div>
             <div class="tf-form-actions">
@@ -215,6 +217,28 @@
                 </button>
             </div>
         </form>
+        <script>
+            (function () {
+                const select = document.getElementById('spare_part_id');
+                const price = document.getElementById('unit_price');
+                if (!select || !price) return;
+
+                const syncPrice = () => {
+                    const option = select.options[select.selectedIndex];
+                    if (!option || !option.value || price.value !== '') return;
+                    const selling = option.getAttribute('data-selling-price');
+                    if (selling !== null && selling !== '') {
+                        price.value = selling;
+                    }
+                };
+
+                select.addEventListener('change', () => {
+                    price.value = '';
+                    syncPrice();
+                });
+                syncPrice();
+            })();
+        </script>
     </div>
 
 

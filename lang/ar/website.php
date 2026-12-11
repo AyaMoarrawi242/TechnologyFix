@@ -276,6 +276,8 @@ return [
   'invoices.section.payment' => 'الدفع',
   'invoices.method.cash' => 'نقداً',
   'invoices.method.other' => 'أخرى',
+  'invoices.parts_cost_hint' => 'تُحسب تلقائياً من قطع الطلب بسعر البيع.',
+  'invoices.number_hint' => 'يُنشأ تلقائياً عند حفظ الفاتورة.',
   'fields.invoice_number' => 'رقم الفاتورة',
   'fields.repair_order' => 'طلب التصليح',
   'fields.labor_cost' => 'تكلفة العمل',

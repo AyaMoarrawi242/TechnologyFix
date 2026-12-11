@@ -276,6 +276,8 @@ return [
     'invoices.section.payment' => 'Payment',
     'invoices.method.cash' => 'Cash',
     'invoices.method.other' => 'Other',
+    'invoices.parts_cost_hint' => 'Calculated automatically from the repair order parts at selling price.',
+    'invoices.number_hint' => 'Generated automatically when the invoice is saved.',
     'fields.invoice_number' => 'Invoice number',
     'fields.repair_order' => 'Repair order',
     'fields.labor_cost' => 'Labor cost',
