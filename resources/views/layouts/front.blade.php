@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>title@yield('title', __('website.app.name'))</title>
+    <title>@yield('title', __('website.app.name'))</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -21,6 +21,7 @@
         </a>
 
         <nav class="tf-front-nav__links">
+            <a href="{{ route('catalog.index') }}">{{ __('website.front.store') }}</a>
             <a href="{{ route('tracking.index') }}">{{ __('website.front.track') }}</a>
             <x-multira-switcher />
             <a href="{{ route('login') }}" class="tf-front-nav__portal">{{ __('website.front.team_portal') }}</a>
@@ -44,7 +45,11 @@
             <strong>TechnologyFix</strong>
             <p>{{ __('website.front.footer_tag') }}</p>
         </div>
-        <a href="{{ route('login') }}">{{ __('website.front.team_portal') }}</a>
+        <div class="tf-front-footer__links">
+            <a href="{{ route('catalog.index') }}">{{ __('website.front.store') }}</a>
+            <a href="{{ route('tracking.index') }}">{{ __('website.front.track') }}</a>
+            <a href="{{ route('login') }}">{{ __('website.front.team_portal') }}</a>
+        </div>
     </footer>
 </body>
 

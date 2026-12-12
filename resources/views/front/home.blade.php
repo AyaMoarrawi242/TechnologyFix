@@ -10,7 +10,8 @@
             <h1 class="tf-hero__title">{{ __('website.front.hero_title') }}</h1>
             <p class="tf-hero__sub">{{ __('website.front.hero_sub') }}</p>
             <div class="tf-hero__actions">
-                <a href="{{ route('tracking.index') }}" class="tf-hero__cta">{{ __('website.front.track_cta') }}</a>
+                <a href="{{ route('catalog.index') }}" class="tf-hero__cta">{{ __('website.front.store_cta') }}</a>
+                <a href="{{ route('tracking.index') }}" class="tf-hero__cta tf-hero__cta--ghost">{{ __('website.front.track_cta') }}</a>
             </div>
         </div>
     </section>
@@ -54,6 +55,14 @@
                 <h3>{{ __('website.front.service_diagnosis') }}</h3>
             </article>
         </div>
+    </section>
+
+    <section class="tf-section tf-track-band">
+        <div>
+            <h2 class="tf-section__title">{{ __('website.front.store_band_title') }}</h2>
+            <p class="tf-section__sub">{{ __('website.front.store_band_sub') }}</p>
+        </div>
+        <a href="{{ route('catalog.index') }}" class="tf-hero__cta">{{ __('website.front.store_cta') }}</a>
     </section>
 
     <section class="tf-section tf-track-band">

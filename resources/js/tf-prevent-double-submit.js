@@ -56,7 +56,16 @@ document.addEventListener("submit", (event) => {
     });
 
     if (submitter instanceof HTMLButtonElement) {
-        submitter.textContent = form.closest(".tf-content").dataset.savingLabel;
+        const content = form.closest(".tf-content");
+        const methodInput = form.querySelector('input[name="_method"]');
+        const method = (methodInput?.value || form.method || "post").toLowerCase();
+        const isDelete =
+            method === "delete"
+            || submitter.classList.contains("tf-btn--danger");
+
+        submitter.textContent = isDelete
+            ? (content?.dataset.deletingLabel || content?.dataset.savingLabel)
+            : content?.dataset.savingLabel;
     }
 
     queueMicrotask(() => {
